@@ -9,7 +9,12 @@ import re
 from pathlib import Path
 
 CURRENT_EVENT_AUDIT_DATE = date(2026, 5, 19)
-CURRENT_EVENT_MAX_AUDIT_AGE_DAYS = 45
+CIVIC_FOLLOW_UP_DATE = date(2026, 12, 3)
+CIVIC_FOLLOW_UP_IDS = {
+    "2026-del-norte-county-primary-election-2-june-contested-board-of-supervisors-state-as",
+    "2026-crescent-city-water-and-sewer-rates-take-effect",
+    "2026-crescent-city-appoints-fire-chief-lance-selph",
+}
 CURRENT_EVENT_SOURCE_TIERS = {
     "commercial_publication",
     "local_journalism_current_status",
@@ -94,11 +99,12 @@ class TestDataFiles:
             data = json.load(f)
         recent = [entry for entry in data if str(entry["year"]).isdigit() and int(entry["year"]) >= 2024]
         assert recent, "expected current-event rows in historical_events.json"
+        assert CIVIC_FOLLOW_UP_IDS <= {entry["id"] for entry in recent}
         for entry in recent:
             assert entry["verification_status"] == "checked_current_source", entry
             checked = date.fromisoformat(entry["checked_as_of"])
-            assert checked == CURRENT_EVENT_AUDIT_DATE, entry
-            assert (CURRENT_EVENT_AUDIT_DATE - checked).days <= CURRENT_EVENT_MAX_AUDIT_AGE_DAYS, entry
+            expected_date = CIVIC_FOLLOW_UP_DATE if entry["id"] in CIVIC_FOLLOW_UP_IDS else CURRENT_EVENT_AUDIT_DATE
+            assert checked == expected_date, entry
             assert entry["source_keys"], entry
             assert entry["source_tier"] in CURRENT_EVENT_SOURCE_TIERS, entry
             assert entry["refresh_trigger"], entry
@@ -112,7 +118,7 @@ class TestDataFiles:
             event_date = date.fromisoformat(
                 f"{entry['date_iso']}-15" if len(entry["date_iso"]) == 7 else entry["date_iso"]
             )
-            if event_date > CURRENT_EVENT_AUDIT_DATE:
+            if event_date > date.fromisoformat(entry["checked_as_of"]):
                 assert entry["date_precision"] == "scheduled", entry
                 assert entry["evidence_type"].startswith("scheduled "), entry
             else:

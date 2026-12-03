@@ -1,6 +1,7 @@
 # Manuscript Syntax Reference (crescent_city)
 
-Project-specific overlay on the canonical [`docs/guides/manuscript-semantics.md` in the template monorepo checkout](https://github.com/docxology/template/blob/main/docs/guides/manuscript-semantics.md) — read that file first; this file documents **crescent_city**-specific conventions.
+Read the [Template manuscript semantics guide](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/docs/guides/manuscript-semantics.md)
+for shared conventions. This guide covers the conventions specific to Crescent City.
 
 ## Citations
 
@@ -15,11 +16,9 @@ Pandoc-style only. Every citation key must resolve in [`references.bib`](referen
 Pipeline behavior:
 
 * `bibliography.fail_on_missing: true` — a `[@citation_key]` whose key is not in `references.bib` makes the `bibliography_consistency` check fail.
-* `bibliography.fail_on_unused: false` — unused entries are tolerated only
-  when they have been audited. Intentional background sources belong in
-  `bibliography.reserve_keys` in [`config.yaml`](config.yaml), which excludes
-  them from the unused-entry count while keeping the working bibliography
-  explicit.
+* `bibliography.fail_on_unused: true` — an uncited entry must appear in
+  `bibliography.reserve_keys` in [`config.yaml`](config.yaml). The allowlist
+  keeps audited background sources out of the unused-entry count.
 
 The [`citation_density_above_floor`](../../src/pipeline.py) check enforces >= `prose.citation_density_min_per_1000` citations per 1000 words.
 

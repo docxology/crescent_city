@@ -15,10 +15,11 @@ downtown, and into the present condition of a community of roughly
 prison group quarters, living on the locked
 southern segment of the **Cascadia subduction zone**.
 
-The manuscript spans **49 topical chapters** (as of 2026-08-31; verified by `ls docs/manuscript/[0-9][0-9]_*.md | wc -l` = 56, minus 4 Part openers, abstract, introduction, and references) inside four nested-systems
-Parts — **Space, Time, People, and Ideas** — plus abstract,
-introduction, references, and three
-appendices. It includes **25 reproducible figures** (count = `len(FIGURE_REGISTRY)` in `src/figures.py`), a curated
+The manuscript spans **46 topical chapters** in four Parts on **Space, Time,
+People, and Ideas**. The 59 renderable sections also include the abstract,
+introduction, four Part openers, timeline, methodology, reproducibility
+chapter, references, and three appendices. It includes **25 reproducible
+figures** (count = `len(FIGURE_REGISTRY)` in `src/figures.py`), a curated
 BibTeX bibliography validated during each build, and a typeset PDF
 rendered via Pandoc + XeLaTeX + pandoc-crossref.
 
@@ -28,9 +29,9 @@ Built on the
 `infrastructure/reference/` for bibliography validation, and
 `infrastructure/rendering/` for PDF assembly.
 
-Public source and release artifacts are published at
-[`docxology/crescent_city`](https://github.com/docxology/crescent_city);
-the archival DOI is `10.5281/zenodo.20286171`.
+The public source is available at
+[`docxology/crescent_city`](https://github.com/docxology/crescent_city).
+The archived edition is available at [Zenodo](https://doi.org/10.5281/zenodo.20286171).
 
 ## Orientation (for a cold-starting agent or reader)
 
@@ -40,7 +41,7 @@ the archival DOI is `10.5281/zenodo.20286171`.
 | Current state? | [docs/manuscript/MANUSCRIPT_STATUS.md](docs/manuscript/MANUSCRIPT_STATUS.md) — the single status surface | read it, don't assume |
 | What's next? | [TODO.md](TODO.md) — the single backlog; do not scan git log for intent | read its Major section |
 | Revision history? | [CHANGELOG.md](CHANGELOG.md) — newest entries first | read newest entries |
-| Primary verification? | `TEMPLATE_REPO_ROOT=/path/to/template uv run --locked python scripts/run_history_pipeline.py --strict` (project quality) and `TEMPLATE_REPO_ROOT=/path/to/template uv run --locked pytest tests/ -q` (suite) | run them |
+| Primary verification? | [Pinned clean-checkout build](docs/quickstart.md) | Run the source suite and strict pipeline in the pinned project environment. |
 
 ## Quick Start
 
@@ -209,7 +210,7 @@ Every editorial-policy knob lives in `docs/manuscript/config.yaml`:
 | `prose` | `forbid_skipped_levels` | `true` | Heading levels must be contiguous |
 | `bibliography` | `references_path` | `docs/manuscript/references.bib` | Path to BibTeX file |
 | `bibliography` | `fail_on_missing` | `true` | Fail if a cited `[@key]` is not in the bib |
-| `bibliography` | `fail_on_unused` | `false` | Uncited entries must either be cited or listed as audited `reserve_keys` |
+| `bibliography` | `fail_on_unused` | `true` | Uncited entries must be listed as audited `reserve_keys` |
 
 ## Reproducibility Contract
 
@@ -223,8 +224,9 @@ The pipeline is governed by three commitments:
    Companion PNGs are visually identical but their
    bytes may differ across `matplotlib`/`libpng` versions due to
    embedded metadata; rely on SVG when bit-for-bit reproduction matters.
-2. **Self-containment** — the pipeline runs without internet access
-   after the initial `uv sync`.
+2. **Self-containment** — the pipeline runs offline after the project and
+   Template environments, pronunciation dictionary, and rendering tools
+   are installed using the [pinned build guide](docs/quickstart.md).
 3. **Transparency** — every figure, every cited number, and every
    pipeline gate is traceable to its source through the manuscript
    figure catalog appendix.

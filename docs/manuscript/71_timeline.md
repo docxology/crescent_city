@@ -7,8 +7,9 @@ Crescent City's history in chronological order. It draws on the
 structured dataset in `data/historical_events.json` and is meant as a
 reference companion to the narrative sections above. The most-cited
 primary and secondary sources for each event are documented in the
-manuscript bibliography. The active-present rows were checked against
-public sources available through 19 May 2026. The table below is a
+manuscript bibliography. Most active-present rows retain the 19 May 2026
+source check. The June primary, utility rates, and fire-chief appointment
+were checked against official records on 3 December 2026. The table below is a
 navigational aid, not a substitute for the chapter-length treatment
 [@crescentcityherald_loc; @atwater2005orphan; @goldfinger2012;
 @lipton1965; @nps_redwood_history; @tolowa_imsa2024;
@@ -183,7 +184,9 @@ announcements. They should be refreshed when official records change
 | 5 May 2026 | Crescent City Fire & Rescue opens fire-chief recruitment | Governance |
 | 7 May 2026 | Battery Point Apartments construction remobilizes after additional HOME funding | Infrastructure |
 | 9 May 2026 | Mw 4.8 offshore Gorda-plate earthquake west-southwest of Crescent City [@usgs2026may_quake] | Disaster |
-| 2 Jun 2026 | Del Norte County and California statewide direct primary election scheduled | Governance |
+| 2 Jun 2026 | California holds the statewide direct primary, including voting in Del Norte County. The Secretary of State certifies the statewide results on July 10 [@california_sos_2026_primary_certification] | Governance |
+| 1 Jul 2026 | Crescent City's approved water and sewer rates take effect following the June 1 public hearing [@crescentcity_2026_utility_rates] | Governance |
+| 12 Oct 2026 | Crescent City Council approves Lance Selph's fire-chief appointment with an announced November 30 start date [@crescentcity_2026_fire_chief_appointment] | Governance |
 
 For the complete event dataset (now expanded to more than 80
 dated events with descriptions, tags, source keys, date precision,

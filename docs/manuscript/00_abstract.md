@@ -44,7 +44,8 @@ Jefferson political imagination, modern economy, culture, arts, tourism, and
 Klamath Knot folklore, closing with a synthesizing conclusion. Following the
 introduction, forty-six topical chapters span Parts I–IV; chapters on the
 timeline, research methods, and reproducibility, the references section, and
-appendices A1 (figure catalog) and A2 (glossary) complete the book.
+appendices A1 (figure catalog), A2 (glossary), and A3 (Quadruplicate companion)
+complete the book.
 Four cultural-historical threads are treated as constitutive: IMSA co-stewardship
 [@tolowa_imsa2024]; State of Jefferson memory,
 including a Crescent City judge's three-day governorship in December 1941;

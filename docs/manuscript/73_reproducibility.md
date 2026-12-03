@@ -20,9 +20,11 @@ well as prose and data [@stodden2016enhancing].
 
 The reproducibility framework is structured around three commitments:
 
-1. Determinism — identical inputs produce byte-identical outputs.
-2. Self-containment — the pipeline can be executed without
-   internet access after the initial `uv sync`.
+1. Determinism — matched source and toolchains reproduce the prose
+   snapshot and SVG figures byte for byte.
+2. Self-containment — the pipeline runs offline once the locked project
+   and Template environments, pronunciation dictionary, and renderer
+   tools are installed.
 3. Transparency — every figure, every cited number, and every
    pipeline gate is traceable to its source through the manuscript
    appendix ([@sec:figure_catalogue]).
@@ -39,7 +41,8 @@ research object.
 1. Source manuscript: numbered Markdown files for the abstract,
    introduction, four Part openers, forty-six topical chapters,
    timeline, methodology, reproducibility, references, and the Figure
-   Catalog and Glossary appendices in `docs/manuscript/`
+   Catalog, Glossary, and Quadruplicate companion appendices in
+   `docs/manuscript/`
 2. Raw data: CSV and JSON files in `data/`, kept in plain-text
    formats so they can be diffed, archived, and reused under FAIR
    data-management expectations [@wilkinson2016fair]
@@ -53,7 +56,8 @@ research object.
 4. Pipeline orchestrators: thin scripts in `scripts/` that
    call the public API and do no business logic
 5. Configuration: Typed settings in `docs/manuscript/config.yaml`
-6. Dependencies: `pyproject.toml` specifies exact package versions
+6. Dependencies: `pyproject.toml` declares supported version ranges and
+   `uv.lock` records the resolved package versions
 7. Documentation: `README.md`, `AGENTS.md`, and `docs/` describe the
    public quick start, agent-facing contracts, architecture, current
    manuscript organization, and output expectations
@@ -87,16 +91,24 @@ report. Hydration writes the build inputs to `output/manuscript/`.
 The shared Template checkout renders and validates the registered
 `working/crescent_city` project.
 
-To verify byte-identical reproduction, run the pipeline twice and
-compare outputs:
+After the quickstart setup, run the strict pipeline twice from the
+registered project worktree and compare the prose snapshot and SVG
+figures. PDF and PNG bytes can also depend on the renderer or image
+libraries.
 
 ```bash
-.venv/bin/python scripts/run_history_pipeline.py --strict
-cp -r output output_first
-.venv/bin/python scripts/run_history_pipeline.py --strict
-diff -ru output_first/manuscript_report.json \
-         output/manuscript_report.json
-diff -ru output_first/figures output/figures
+(
+  set -e
+  baseline="$(mktemp -d)"
+  trap 'rm -r -- "$baseline"' EXIT
+  .venv/bin/python scripts/run_history_pipeline.py --strict
+  cp output/manuscript_report.json output/figures/*.svg "$baseline/"
+  .venv/bin/python scripts/run_history_pipeline.py --strict
+  cmp "$baseline/manuscript_report.json" output/manuscript_report.json
+  for figure in "$baseline/"*.svg; do
+    cmp "$figure" "output/figures/${figure##*/}"
+  done
+)
 ```
 
 To regenerate a single figure (e.g. the Cascadia paleoseismology

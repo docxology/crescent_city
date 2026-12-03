@@ -1954,8 +1954,8 @@
     "id": "2026-del-norte-county-primary-election-2-june-contested-board-of-supervisors-state-as",
     "year": "2026",
     "date_iso": "2026-06-02",
-    "date_precision": "scheduled",
-    "event": "Del Norte County primary election (2 June): contested Board of Supervisors, State Assembly, and Senate District 2 seats",
+    "date_precision": "exact",
+    "event": "California holds its statewide direct primary, including voting in Del Norte County; the Secretary of State certifies the statewide results on July 10",
     "category": "Governance",
     "lat": 41.7558,
     "lon": -124.2017,
@@ -1965,16 +1965,63 @@
     "deaths": 0,
     "damage_note": "none",
     "source_keys": [
-      "delnorte_elections_2026_primary",
-      "california_sos_2026_primary",
-      "ballotpedia_2026",
-      "redwoodvoice2026election"
+      "california_sos_2026_primary_certification"
     ],
-    "evidence_type": "scheduled election record and local reporting",
+    "evidence_type": "official state election certification",
     "verification_status": "checked_current_source",
-    "checked_as_of": "2026-05-19",
-    "source_tier": "official_plus_reference",
-    "refresh_trigger": "Re-audit after June 2, 2026 or if county or state election offices change ballot, candidate, or result status.",
-    "label": "Scheduled June primary"
+    "checked_as_of": "2026-12-03",
+    "source_tier": "official_primary",
+    "refresh_trigger": "Re-audit if the Secretary of State corrects the June primary Statement of Vote.",
+    "label": "June primary held"
+  },
+  {
+    "id": "2026-crescent-city-water-and-sewer-rates-take-effect",
+    "year": "2026",
+    "date_iso": "2026-07-01",
+    "date_precision": "exact",
+    "event": "Crescent City's approved water and sewer rate schedules take effect July 1 after the June 1 public hearing",
+    "category": "Governance",
+    "lat": null,
+    "lon": null,
+    "tags": [
+      "water_rates",
+      "prop_218"
+    ],
+    "deaths": 0,
+    "damage_note": "none",
+    "source_keys": [
+      "crescentcity_2026_utility_rates"
+    ],
+    "evidence_type": "official approved utility rate schedule",
+    "verification_status": "checked_current_source",
+    "checked_as_of": "2026-12-03",
+    "source_tier": "official_primary",
+    "refresh_trigger": "Re-audit if the city corrects the adopted schedule or its effective date.",
+    "label": "Water and sewer rates take effect"
+  },
+  {
+    "id": "2026-crescent-city-appoints-fire-chief-lance-selph",
+    "year": "2026",
+    "date_iso": "2026-10-12",
+    "date_precision": "exact",
+    "event": "Crescent City Council approves the hiring and appointment of Lance Selph as fire chief, with a November 30 start date",
+    "category": "Governance",
+    "lat": null,
+    "lon": null,
+    "tags": [
+      "fire",
+      "appointment"
+    ],
+    "deaths": 0,
+    "damage_note": "none",
+    "source_keys": [
+      "crescentcity_2026_fire_chief_appointment"
+    ],
+    "evidence_type": "official city council staff report confirming appointment",
+    "verification_status": "checked_current_source",
+    "checked_as_of": "2026-12-03",
+    "source_tier": "official_primary",
+    "refresh_trigger": "Re-audit if the city amends the appointment record or announced start date.",
+    "label": "Fire chief appointed"
   }
 ]
