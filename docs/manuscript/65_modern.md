@@ -99,12 +99,12 @@ of water, sewer, road, school, hospital, and hazard-overlay capacity.
 The newest infrastructure disputes show how tightly those challenges are
 coupled. In 2026, the same city government trying to absorb new affordable
 housing, rebuild harbor assets, and keep Highway 101 open also had to
-introduce water and sewer rate increases under Proposition 218 because the
-utility funds no longer met revenue and reserve requirements under the
-Willdan rate study, while the harbor district was separately soliciting
+approve water and sewer rate increases effective July 1 under Proposition 218.
+The Willdan rate study found that utility funds fell short of revenue and
+reserve requirements. The harbor district was separately soliciting
 accounting, project-management, and grant-management services for MARAD
 PIDP-funded seawall and Citizens Dock work [@crescentcity_2026_rate_agenda;
-@ccharbor_2026]. Crescent City's
+@crescentcity_2026_utility_rates; @ccharbor_2026]. Crescent City's
 post-mill economy is therefore not a simple pivot from timber to tourism.
 It is a maintenance economy: roads, pipes, harbor piles, hospital beds,
 and housing subsidies now carry the load that timber taxes once carried.

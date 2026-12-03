@@ -62,16 +62,19 @@ _CATEGORY_LANES = _load_category_lanes()
 
 _EVENT_LABEL_OFFSETS: dict[str, tuple[int, int]] = {
     "2025-cdfw-sets-limited-california-ocean-salmon-recreational-season-after-2023-2024-closures": (-160, -78),
-    "2025-cdfw-reports-widespread-klamath-salmon-reoccupation-one-year-after-dam-removal": (-185, -66),
+    "2025-cdfw-reports-widespread-klamath-salmon-reoccupation-one-year-after-dam-removal": (-185, -50),
     "2026-cdfw-announces-commercial-ocean-salmon-return-after-three-year-closure": (-160, -82),
     "2026-battery-point-apartments-100m-affordable-housing-project-resumes-construction-af": (178, 34),
-    "2026-crescent-city-council-opens-prop-218-protest-process-for-proposed-water-and-sewe": (-150, -72),
+    "2026-crescent-city-council-opens-prop-218-protest-process-for-proposed-water-and-sewe": (-150, -50),
     "2026-crescent-city-fire-rescue-opens-fire-chief-recruitment-5-may-applications-close-": (118, 52),
     "2026-pelican-bay-state-prison-homicide-investigation-opens-gabriel-otero-10-march": (-130, 46),
     "2026-maiden-lane-homicide-three-charged-after-fatal-altercation-killing-41-year-old-m": (125, -54),
     "2026-tolowa-dee-ni-nation-awarded-200-000-for-elk-habitat-restoration": (-165, 58),
     "2026-mw-4-8-offshore-gorda-plate-earthquake-89-km-wsw-of-crescent-city-9-may-no-tsuna": (10, 42),
     "2026-crescent-city-named-americas-favorite-small-towns-finalist-by-parade-magazine-an": (148, 48),
+    "2026-del-norte-county-primary-election-2-june-contested-board-of-supervisors-state-as": (22, -64),
+    "2026-crescent-city-water-and-sewer-rates-take-effect": (98, 25),
+    "2026-crescent-city-appoints-fire-chief-lance-selph": (45, -60),
 }
 
 
@@ -187,6 +190,8 @@ def _event_x(event: dict) -> float | None:
 def _filter_window(events: Iterable[dict], year_min: float, year_max: float) -> list[dict]:
     out = []
     for e in events:
+        if e.get("date_precision") == "scheduled":
+            continue
         y = _event_x(e)
         if y is None:
             continue
@@ -237,7 +242,7 @@ def plot_currents_timeline(
     for cat, (color, marker, y_lane, label) in category_lanes.items():
         ax.axhspan(y_lane - 0.04, y_lane + 0.04, color=color, alpha=0.05, zorder=1)
         ax.text(
-            2026.88,
+            2027.18,
             y_lane,
             label,
             fontsize=13.5,
@@ -299,7 +304,7 @@ def plot_currents_timeline(
             xytext=(x_offset, y_offset),
             fontsize=10.5,
             ha="center",
-            color=color,
+            color=PALETTE["dark"],
             bbox=dict(boxstyle="round,pad=0.26", facecolor="white", edgecolor=color, alpha=0.92, linewidth=0.9),
             arrowprops=dict(arrowstyle="-", color=color, alpha=0.58, linewidth=0.9),
             annotation_clip=False,
@@ -320,14 +325,14 @@ def plot_currents_timeline(
     )
     ax.add_artist(source_tier_legend)
 
-    ax.set_xlim(2023.68, 2027.55)
+    ax.set_xlim(2023.68, 2027.85)
     ax.set_ylim(-0.15, 1.15)
     ax.set_xticks([2024, 2025, 2026])
     ax.set_xticklabels(["2024", "2025", "2026"])
     ax.set_yticks([])
     ax.set_xlabel("Calendar year of event", fontsize=11.5, labelpad=6)
     ax.set_title(
-        f"Currents: Crescent City and Del Norte County, 2024-{audit_label}",
+        "Currents: Crescent City and Del Norte County, 2024–2026",
         fontsize=19.2,
         fontweight="bold",
     )
@@ -336,9 +341,10 @@ def plot_currents_timeline(
         ax.spines[spine].set_visible(False)
 
     source_note = (
-        "Sources: Caltrans, City of Crescent City, CCHD, KRRC, NOAA/CDFW, USGS, CDCR, IJPR, "
-        "Redwood Voice, Wild Coast Compass, SFGATE, and ASCE. Marker fill/outline encodes source tier; "
-        f"data checked {audit_label}."
+        "Sources: Caltrans, City of Crescent City, CCHD, KRRC, NOAA/CDFW, USGS, CDCR, "
+        "California Secretary of State, Western Fire Chiefs Association, IJPR, Redwood Voice, "
+        "Wild Coast Compass, SFGATE, and ASCE. Marker fill/outline encodes source tier. "
+        f"Latest source check: {audit_label}. Individual dates are in the source ledger."
     )
     add_wrapped_footer(fig, source_note, y=0.012, width=150, fontsize=10.1)
 

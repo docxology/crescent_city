@@ -106,31 +106,20 @@ class TestPublishingArtifacts:
 class TestPDFProvenance:
     """If the combined PDF was rendered upstream, validate it matches the manuscript shape."""
 
-    def test_pdf_has_reasonable_page_count(self) -> None:
+    def test_pdf_has_valid_header_and_size(self) -> None:
         pdf = _PROJECT_DIR / "output" / "pdf" / "crescent_city_combined.pdf"
         if not pdf.exists():
             return  # rendering stage not run in this context
-        # Lightweight check: PDF version + non-trivial size + at least one
-        # /Page object. We avoid pulling pypdf at test time to keep the
-        # suite offline-self-contained.
-        head = pdf.read_bytes()[:8]
-        assert head.startswith(b"%PDF-"), "Not a PDF"
+        with pdf.open("rb") as stream:
+            assert stream.read(8).startswith(b"%PDF-"), "Not a PDF"
         size = pdf.stat().st_size
         assert size > 1_000_000, f"PDF unexpectedly small: {size} bytes"
-        # Approximate page count from /Count attribute in catalog. We
-        # accept anything in [60, 250] — the manuscript is ~115–140 pages
-        # depending on figure / table layout.
-        page_count_match = re.search(rb"/Count\s+(\d{2,4})", pdf.read_bytes()[:200_000])
-        if page_count_match:
-            n = int(page_count_match.group(1))
-            assert 60 <= n <= 250, f"PDF page count {n} outside band [60, 250]"
 
-    def test_rendered_pdf_sample_pages_are_nonblank(self, tmp_path: Path) -> None:
-        """Rasterize sampled rendered-PDF pages when Poppler is available."""
+    def test_rendered_pdf_page_count_and_sample_pages(self, tmp_path: Path) -> None:
+        """Read the document page count and rasterize a sample with Poppler."""
         pdf = _PROJECT_DIR / "output" / "pdf" / "crescent_city_combined.pdf"
-        pdftoppm = shutil.which("pdftoppm")
         pdfinfo = shutil.which("pdfinfo")
-        if not pdf.exists() or not pdftoppm or not pdfinfo:
+        if not pdf.exists() or not pdfinfo:
             return
 
         info = subprocess.run([pdfinfo, str(pdf)], capture_output=True, text=True, timeout=30)
@@ -138,8 +127,11 @@ class TestPDFProvenance:
         page_match = re.search(r"^Pages:\s+(\d+)", info.stdout, re.M)
         assert page_match, info.stdout
         page_count = int(page_match.group(1))
-        assert 60 <= page_count <= 250
+        assert 60 <= page_count <= 250, f"PDF page count {page_count} outside band [60, 250]"
 
+        pdftoppm = shutil.which("pdftoppm")
+        if not pdftoppm:
+            return
         from PIL import Image
 
         for page in (1, min(8, page_count), min(24, page_count)):

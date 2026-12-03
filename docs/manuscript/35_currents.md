@@ -1,6 +1,6 @@
 ## The Active Present: Crescent City and Del Norte County Currents, 2024–2026 {#sec:currents}
 
-![Domain-stratified scatter of recent Crescent City and Del Norte County events between 2024 and 19 May 2026, drawn from verified rows in `data/historical_events.json`. The seven lanes group events by domain: Environment / Climate, Conservation / Tribal, Infrastructure, Governance / Civic, Culture / Press / Recognition, Seismic / Geological, and Conflict / Custody. Exact and month-level dates are plotted as fractional years, while scheduled future rows are excluded. Marker fill and outline encode source tier: official records are filled, official-plus-context rows carry heavier outlines, local-journalism rows are hollow, and pending official-record rows use a red outline. The evidence class is current-status chronology, not settled history. The limitation is temporal: every row should be re-audited as official records change. The interpretive claim is active-present convergence: a two-year concentration of agency decisions, restoration milestones, press transitions, housing finance, utility-rate process, fire staffing, and offshore-earthquake activity shows how the town's nested systems are changing at once without making all sources visually equivalent.](../../output/figures/currents_timeline.png){#fig:currents_timeline width=100%}
+![Domain-stratified scatter of recent Crescent City and Del Norte County events, drawn from `data/historical_events.json`. The seven lanes group events by domain: Environment / Climate, Conservation / Tribal, Infrastructure, Governance / Civic, Culture / Press / Recognition, Seismic / Geological, and Conflict / Custody. Exact and month-level dates are plotted as fractional years. Marker fill and outline encode source tier: official records are filled, official-plus-context rows carry heavier outlines, local-journalism rows are hollow, and pending official-record rows use a red outline. The evidence class is current-status chronology. The limitation is temporal: the ledger gives each row's check date, with a May 2026 baseline and a December follow-up for three civic outcomes. The interpretive claim is active-present convergence: agency decisions, restoration milestones, press transitions, housing finance, approved utility rates, fire staffing, and offshore earthquakes show how the town's nested systems change together.](../../output/figures/currents_timeline.png){#fig:currents_timeline width=100%}
 
 The two years between June 2024 and May 2026 supplied the
 community with a concentrated record of inflection points across
@@ -8,19 +8,18 @@ nearly every domain this manuscript has examined. The chapter is
 therefore separated from the broader modern-history account
 ([@sec:modern]) and treated as a dated snapshot of an active present,
 drawn from primary civic-journalism and federal-agency sources.
-All claims in this chapter should be read as checked-as-of
-19 May 2026 status claims. Official records anchor agency decisions,
+The baseline source review ended on 19 May 2026. On 3 December 2026,
+three civic outcomes were checked against official records: the primary
+election, approved utility rates, and the fire-chief appointment.
+Official records anchor agency decisions,
 agenda items, grants, public hearings, and earthquake records; local
 journalism is used for civic transitions and incident details not yet
 preserved in a stable government publication. Scheduled hearings,
 active investigations, and projects in financing are therefore reported
 as public-status milestones, not as completed outcomes.
 
-This chapter is deliberately provisional. It is not a forward-safe
-almanac for Crescent City after 19 May 2026, and it should not be read
-as certifying later legal, electoral, construction, fishery, or personnel
-outcomes. The maintenance rule is data first: when a public record
-changes, update `data/historical_events.json`, refresh the relevant
+The chronology records the check date and source for each event. When a
+public record changes, update `data/historical_events.json`, refresh the relevant
 BibTeX source, regenerate [@fig:currents_timeline], and then revise this
 prose.
 
@@ -120,19 +119,22 @@ asterisk: better forecasts reopened parts of the fishery, but the
 post-dam-removal and post-drought abundance record is still being
 managed day by day.
 
-The civic-finance domain entered its most contested period in two
-decades when, on 6 April 2026, the City Council introduced water and
+On 6 April 2026, the City Council introduced water and
 sewer rate ordinances and opened Proposition 218 protest procedures.
 The staff packet set a 45-day notice period, a 1 June 2026 public
 hearing, and a 1 July 2026 effective date if the protest failed; it
 also stated that the sewer fund would show negative working capital by
 FY 2027-28 under status-quo projections [@crescentcity_2026_rate_agenda;
-@redwoodvoice2026water]. The local political calendar sharpened the
-stakes: the hearing was scheduled for one day before the Del Norte
-County primary election, when Board of Supervisors, State Assembly,
-and Senate District 2 seats were set to be contested
+@redwoodvoice2026water]. The city held the hearing on 1 June and
+approved new water and sewer rate schedules effective 1 July
+[@crescentcity_2026_utility_rates]. The June primary ballot included
+Del Norte County Board of Supervisors, State Assembly, and Senate
+District 2 contests
 [@delnorte_elections_2026_primary; @california_sos_2026_primary;
 @ballotpedia_2026; @redwoodvoice2026election].
+California held its statewide direct primary on 2 June and the
+Secretary of State certified the statewide results on 10 July
+[@california_sos_2026_primary_certification].
 Here again the institutional mechanism matters: a Proposition 218
 notice converts deferred infrastructure maintenance into a household
 bill and a protest-counting process. In Crescent City, where median
@@ -155,7 +157,9 @@ Roosevelt-elk habitat restoration on the Smith River corridor
 Magazine's *America's Favorite Small Towns* competition in March 2026
 [@parade2026smalltowns]. Crescent City Fire \& Rescue opened a fire-
 chief recruitment on 5 May with a 5 June 2026 closing date
-[@wfca2026firechief]. At the harbor, the district was simultaneously
+[@wfca2026firechief]. On 12 October, the City Council approved Lance
+Selph's appointment as fire chief with a 30 November start date
+[@crescentcity_2026_fire_chief_appointment]. At the harbor, the district was
 operating a 240-slip, tsunami-resistant Inner Boat Basin and soliciting
 accounting, project-management, and grant-management services for
 MARAD-linked seawall and Citizens Dock work [@ccharbor_about2026;
@@ -174,7 +178,7 @@ forty-one-year-old Robert Allen Cole; three men were later accused in
 the case [@maiden_lane_2026]. Both cases were
 under prosecutorial review at the time of writing.
 
-Read together, these two years capture the tension that runs through
+Read together, these events capture the tension that runs through
 the entire history this manuscript has traced: a small Pacific-coast
 town simultaneously confronting twenty-first-century rebuilding
 (housing, infrastructure, tribal restoration, civic-press transition)

@@ -57,7 +57,7 @@ substitution into `output/manuscript/` so literal `{{TOKEN}}` examples stay inta
 - Keep Part files at H1 and chapter files at H2; do not skip heading levels
   (`prose.forbid_skipped_levels: true`).
 - Add new citations to `references.bib` before prose depends on them.
-- Do not edit files under `../output/manuscript/`; those are generated copies.
+- Edit source here and regenerate copies under `../../output/manuscript/`.
 
 See [`SYNTAX.md`](SYNTAX.md) for project-specific citation, anchor, and token rules.
 See [`../manuscript_authoring.md`](../manuscript_authoring.md)

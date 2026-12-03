@@ -1,7 +1,7 @@
 # References {#sec:references}
 
 The complete bibliography for this manuscript is maintained in
-[`docs/manuscript/references.bib`](https://github.com/docxology/crescent_city/blob/main/docs/manuscript/references.bib) and is read by
+[the project bibliography](https://github.com/docxology/crescent_city/blob/main/docs/manuscript/references.bib) and is read by
 Pandoc during PDF render. The build pipeline invokes Pandoc with
 `--natbib`, so every Pandoc-style citation token in the manuscript is
 rewritten to the appropriate LaTeX citation command and resolved
@@ -15,9 +15,9 @@ itself. Instead, it validates that every cited key in the prose
 has a matching entry in the BibTeX database,
 via [`infrastructure.reference.citation.parse_bibfile`](https://github.com/docxology/template/blob/87704feae0a4490ef7dad9c931d268e8c30273c2/infrastructure/reference/citation/SKILL.md).
 The validation policy is configured under `bibliography:` in
-[`config.yaml`](https://github.com/docxology/crescent_city/blob/main/docs/manuscript/config.yaml): `fail_on_missing: true` (missing
-keys block the build); `fail_on_unused: false` (unused entries
-produce warnings only).
+[the manuscript configuration](https://github.com/docxology/crescent_city/blob/main/docs/manuscript/config.yaml).
+The build fails on missing citations and on uncited entries outside the
+audited `reserve_keys` list.
 
 The bibliography spans:
 
@@ -39,10 +39,9 @@ The bibliography spans:
 - Archival primary sources (*Crescent City Herald* via LCCN
   sn84026972, Del Norte County Historical Society collections)
 
-To validate that `references.bib` is syntactically clean and
-that every prose citation resolves:
+From the project worktree prepared in the quickstart, run the citation
+suite to check that prose keys resolve against the bibliography:
 
 ```bash
-uv run python -m infrastructure.reference.citation.cli validate \
-    docs/manuscript/references.bib --strict
+.venv/bin/python -m pytest tests/test_citations.py -q
 ```

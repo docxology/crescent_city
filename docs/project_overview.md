@@ -9,18 +9,17 @@ shared template renderer into one auditable research artifact.
 
 | Area | Current structure |
 |---|---|
-| Manuscript | 56 numbered Markdown source files (as of 2026-08-31, verified by `ls docs/manuscript/[0-9]*.md | wc -l`): 49 topical chapters (timeline, methods, and reproducibility included), 4 Part openers, abstract, introduction, references, and three appendices |
+| Manuscript | 56 numbered Markdown source files, including 46 topical chapters, 4 Part openers, abstract, introduction, timeline, methodology, reproducibility, and references. Three appendices bring the renderable total to 59. |
 | Bibliography | Curated BibTeX database in `docs/manuscript/references.bib`; cited-key, reserve-key, and unused-entry counts are reported by each pipeline run and audited in `docs/claim_ledger.md` |
 | Figures | 25 PNG outputs plus 25 SVG siblings generated from `src/_figures/`, with a deterministic source-key, provenance, long-description, and checksum manifest in `output/figures/figure_manifest.json` |
 | Data | 21 CSV/JSON/YAML inputs in `data/`, with event/data provenance, figure provenance, and current-event refresh metadata tested |
 | Checks | Prose quality, heading levels, section anchors, citation resolution, bibliography consistency, documentation drift, and current-event data shape |
 | Main PDF | `output/pdf/crescent_city_combined.pdf` after rendering |
-| Release copy | `output/crescent_city/crescent_city_combined.pdf` after copy-out |
+| Release copy | `output/working/crescent_city/crescent_city_combined.pdf` under the Template checkout after copy-out |
 
-The recorded local pipeline report snapshot in `output/pipeline_report.json`
-reads 5/5 checks passed, 59,086 words, 370 unique citations, average
-FKGL 17.40, and citation density 6.26 per 1,000 words; rerun the strict
-pipeline for current values.
+The strict pipeline writes current check, word, citation, and readability
+counts to `output/pipeline_report.json`. The [pinned build guide](quickstart.md)
+covers regeneration from a clean checkout.
 
 ## Manuscript Parts
 
