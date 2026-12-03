@@ -125,9 +125,13 @@ Demographic and economic data were analyzed using Python. The systems
 map in [@fig:nested_systems_map] documents the manuscript's conceptual
 architecture; [@fig:section_word_counts], [@fig:readability_metrics], and
 [@fig:citation_density] document the manuscript's own quantitative
-properties. Census data
-were extracted at the census-tract level and aggregated to the Del
-Norte County level [@uscb2020census]. Readability analysis of the
+properties. The demographic comparisons use published city, county,
+and state tables. At the December 3, 2026 source check, the latest
+matched ACS five-year estimates covered 2020–2024 and had been
+released January 29, 2026. The Census Bureau released the 2025 ACS
+one-year and supplemental estimates on October 29, 2026, for
+geographies above population thresholds that exclude Crescent City
+[@uscb_acs_release_2024; @uscb_acs_release_2025]. Readability analysis of the
 manuscript was performed using the Flesch-Kincaid framework, computing
 Flesch Reading Ease and Flesch-Kincaid Grade Level [@fkgl;
 @flesch1948new]. Citation density was computed as citations per

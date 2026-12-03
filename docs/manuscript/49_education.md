@@ -112,11 +112,11 @@ cultural work part of the everyday education ecosystem rather than an
 appendix to it [@dnusd_grants2026].
 
 Census data show that educational attainment in Del Norte County lags
-behind California and national averages. Approximately 85 percent of
-adults hold a high school diploma or equivalent, while the
-percentage holding a bachelor's degree is roughly half the
-California state average in ACS/QuickFacts tables [@uscb2020census;
-@census_acs_moe_2026]. These gaps reflect the
-combined effects of rural isolation, limited local higher-education
+behind California as a whole. In the 2020–2024 ACS five-year estimates,
+85.9 percent of county residents aged 25 or older had a high school
+diploma or higher. A bachelor's degree or higher was reported for
+21.4 percent of that age group in Del Norte County and 37.1 percent
+statewide [@uscb_quickfacts_del_norte; @uscb_quickfacts_california].
+These gaps reflect the combined effects of rural isolation, limited local higher-education
 capacity, persistent poverty, and the residual demographic effects of
 the post-1990 lumber-industry contraction.
