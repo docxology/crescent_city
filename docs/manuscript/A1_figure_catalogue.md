@@ -698,10 +698,10 @@ history sections.
 
 ### Recent history (currents)
 
-Data limitations: the current-events figure is provisional by design.
-It records verified public events checked on 19 May 2026 and
-should be refreshed whenever city, harbor, Caltrans, tribal, or agency
-records update the status of 2024–2026 claims.
+The current-events figure follows the source ledger. Most rows were
+checked on 19 May 2026. Three civic outcomes were checked on 3 December
+2026. Refresh each row when city, harbor, Caltrans, tribal, or agency
+records update its status.
 
 > Figure entry — `currents_timeline.png` (`plot_currents_timeline`)
 >
@@ -712,9 +712,9 @@ records update the status of 2024–2026 claims.
 > *Evidence class*: current-status chronology.
 > *Source freshness*: volatile; requires current-event refresh before
 > release. *Reader risk*: high.
-> *Long description*: Domain lanes plot 2024 to 2026 public events with
-> source-tier marker styles so unsettled journalism-backed and scheduled
-> records do not look as settled as official records.
+> *Long description*: Seven domain lanes plot public events from 2024 to
+> 2026. Marker shapes identify the categories. Fill and outline
+> distinguish official records from journalism-backed sources.
 > *Encoding*: domain-stratified scatter — seven horizontal lanes
 > colored by category (Environment / Conservation / Infrastructure /
 > Governance / Culture / Geological / Conflict). Each marker is a

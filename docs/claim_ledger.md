@@ -78,9 +78,9 @@ BibTeX entry, manuscript prose, figure output, and pipeline report.
 
 | Trigger date or event | What to re-check | Expected edit path | Verification |
 |---|---|---|---|
-| 1 June 2026 water/sewer hearing | City Council minutes, protest count, adopted ordinances, effective date, and any revised rate schedule | Update the water/sewer row, `docs/manuscript/35_currents.md`, and `docs/manuscript/71_timeline.md`; keep wording as proposed if the action is delayed | `PYTHONPATH=. uv run pytest tests/test_data.py tests/test_manuscript.py -q` |
-| 2 June 2026 primary election | County and California Secretary of State results, certification status, and candidate/outcome language | Replace scheduled language only after official results or certification; refresh source keys if county/state pages move | `PYTHONPATH=. uv run python scripts/run_history_pipeline.py --strict` |
-| 5 June 2026 fire-chief application deadline | Recruitment closing status, city/fire-agency update, appointment, or reposting | Keep the row as recruitment status until an appointment or official next step is public | `PYTHONPATH=. uv run pytest tests/test_data.py -q` |
+| Change to the 2026 water and sewer rate schedules | City Council minutes, adopted ordinances, and the Water and Sewer Department's published schedule | Update the outcome row, `docs/manuscript/35_currents.md`, and `docs/manuscript/71_timeline.md` | `PYTHONPATH=. uv run pytest tests/test_data.py tests/test_manuscript.py -q` |
+| Correction to the 2026 primary election results | County and California Secretary of State results, certification status, and the Statement of Vote | Update the June primary row and refresh source keys if county or state pages move | `PYTHONPATH=. uv run python scripts/run_history_pipeline.py --strict` |
+| Amendment to the 2026 fire-chief appointment record | Crescent City Council minutes and staff reports on the appointment and start date | Update the appointment row and keep the May recruitment as a dated event | `PYTHONPATH=. uv run pytest tests/test_data.py -q` |
 | Court, sheriff, district-attorney, or CDCR update | Maiden Lane and Pelican Bay homicide investigation status, charges, hearings, disposition, or corrected details | Replace local-journalism-only language with official-record language when available | `PYTHONPATH=. uv run pytest tests/test_data.py tests/test_citations.py -q` |
 | CDFW, PFMC, or federal in-season fishery update | Ocean salmon openings, closures, harvest guidelines, and final catch-status language | Update fishery rows and any "return" or "closed" wording in the active-present chapter | `PYTHONPATH=. uv run pytest tests/test_data.py tests/test_manuscript.py -q` |
 | Agency correction or project-status change | Last Chance Grade, Klamath restoration, Battery Point, Tolowa elk restoration, USGS earthquake metadata, or harbor RFP status | Update the row's `checked_as_of`, `refresh_trigger`, source keys, and any caption/prose derived from the row | `PYTHONPATH=. uv run python scripts/run_history_pipeline.py --strict` |
@@ -89,10 +89,10 @@ BibTeX entry, manuscript prose, figure output, and pipeline report.
 
 | Area | Current control |
 |---|---|
-| 2026 water and sewer rates | Re-audit after the 1 June 2026 hearing, protest count, and ordinance decision before treating rates as adopted. |
-| 2026 primary election | Keep the 2 June 2026 row as scheduled until county or state election offices publish results. |
+| 2026 water and sewer rates | The city reports a June 1 hearing and approved rate schedules effective July 1. Recheck if the city corrects the adopted schedule. |
+| 2026 primary election | California held the June 2 primary and certified the statewide results on July 10. Recheck if the Secretary of State corrects the Statement of Vote. |
 | Battery Point Apartments | Treat units, costs, and remobilization as current project status until city, developer, or funder records show construction and lease-up progress. |
-| Fire-chief recruitment | Re-audit after the 5 June 2026 application deadline or any appointment announcement. |
+| Fire-chief appointment | City Council approved Lance Selph's appointment October 12 with a November 30 start date. Recheck if the city amends the appointment record. |
 | Maiden Lane homicide | Treat the row as local-journalism-backed until sheriff, district attorney, or court records update charges, hearings, or disposition. |
 | Tolowa elk restoration grant | Re-audit if Tolowa Dee-ni' Nation, USFWS, CDFW, or grant records update funding, acreage, or project scope. |
 | Ocean salmon seasons | Re-audit when CDFW, PFMC, or federal managers issue in-season changes, closures, or final catch-status updates. |

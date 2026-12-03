@@ -5,10 +5,10 @@ This protocol is the publication gate for Crescent City claims dated
 `refresh_trigger` fields in `data/historical_events.json` into a concrete
 review workflow.
 
-Current baseline: the active current-event rows are audited as of
-2026-05-19 in `data/historical_events.json`. This document was added on
-2026-05-18 after an external source-risk check. Do not change the row
-date unless the source itself has been rechecked.
+Most active current-event rows in `data/historical_events.json` retain
+the 2026-05-19 source check. The June primary, approved utility rates,
+and fire-chief appointment have 2026-12-03 source checks. Update each
+row's date when its source is rechecked.
 
 ## Refresh Sequence
 

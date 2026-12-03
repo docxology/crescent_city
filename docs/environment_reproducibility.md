@@ -17,26 +17,21 @@ checkout and use its own environment.
 
 | Tool | Why it is needed | Source of truth |
 |---|---|---|
-| Python 3.11 or newer | Project package and tests | `pyproject.toml` |
+| Python 3.14 | Locked manuscript build and source tests | [Pinned quickstart](quickstart.md) |
 | `uv` | Dependency sync and command runner | Repository workflow |
 | Pandoc | Markdown-to-PDF/HTML assembly | Shared renderer |
 | XeLaTeX and BibTeX | PDF typesetting and bibliography pass | Shared renderer |
 | `pandoc-crossref` | Figure and section cross-reference processing | Shared renderer |
-| Matplotlib, pandas, PyYAML, textstat | Project analysis and figures | `pyproject.toml` |
+| Matplotlib, pandas, PyYAML, textstat | Project analysis and figures | `pyproject.toml` and `uv.lock` |
 
-After `uv sync`, the project is intended to run without internet access.
-Network access should not be required for tests, figure generation,
-metadata generation, or rendering.
+After installing the project and Template environments, pronunciation
+dictionary, and converter tools, tests, analysis, and rendering run offline.
 
 ## Initial Setup
 
-From this repository root:
-
-```bash
-uv sync --locked --extra dev --python 3.14
-```
-
-Then run a project-local smoke check:
+Follow the [pinned quickstart](quickstart.md) to prepare the environments
+and export `TEMPLATE_REPO_ROOT` for the project. Run the smoke check from
+the registered Crescent City worktree:
 
 ```bash
 .venv/bin/python -m pytest tests/test_documentation.py tests/test_american_english.py -q
@@ -78,7 +73,7 @@ reports, and SVG outputs before comparing PDF bytes.
 | `output/pdf/crescent_city_combined.pdf` | Project-local combined PDF |
 | `output/web/index.html` | Project-local combined HTML |
 | `output/reports/validation_report.md` | Renderer validation report |
-| `../../output/crescent_city/crescent_city_combined.pdf` | Repository-level release copy |
+| `output/working/crescent_city/crescent_city_combined.pdf` (Template checkout) | Release copy |
 
 Do not edit any file in `output/` as source. Rebuild it from
 `docs/manuscript/`, `data/`, `src/`, and `scripts/`.

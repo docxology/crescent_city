@@ -8,7 +8,7 @@
 | Current state? | [docs/manuscript/MANUSCRIPT_STATUS.md](docs/manuscript/MANUSCRIPT_STATUS.md) — the single status surface | read it, don't assume |
 | What's next? | [TODO.md](TODO.md) — the single backlog; do not scan git log for intent | read its Major section |
 | Revision history? | [CHANGELOG.md](CHANGELOG.md) — newest entries first | read newest entries |
-| Primary verification? | `TEMPLATE_REPO_ROOT=/path/to/template uv run --locked python scripts/run_history_pipeline.py --strict` (project quality) and `TEMPLATE_REPO_ROOT=/path/to/template uv run --locked pytest tests/ -q` (suite) | run them |
+| Primary verification? | [Pinned clean-checkout build](docs/quickstart.md) | Run the source suite and strict pipeline in the pinned project environment. |
 
 ## Purpose
 

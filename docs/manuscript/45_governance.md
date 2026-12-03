@@ -92,7 +92,9 @@ at street level. The City Council did not merely debate a policy
 preference; it introduced ordinances, adopted Proposition 218 protest
 procedures, scheduled a public hearing, and tied rates to utility-fund
 revenue sufficiency, reserves, debt coverage, and capital work
-[@crescentcity_2026_rate_agenda]. Proposition 218 was designed to shift
+[@crescentcity_2026_rate_agenda]. After the June 1 hearing, the city
+approved rate schedules effective July 1 [@crescentcity_2026_utility_rates].
+Proposition 218 was designed to shift
 part of local revenue authority from governing boards toward residents
 and property owners; the Legislative Analyst's Office warned in 1996
 that small local governments highly reliant on assessments and

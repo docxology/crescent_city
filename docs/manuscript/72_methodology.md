@@ -4,8 +4,9 @@
 
 This study combines archival analysis, secondary-source synthesis, and
 quantitative data analysis. Its method is historical, but its workflow
-is reproducible: the data, code, figure scripts, and rendered outputs
-are kept in the project repository [@peng2011reproducible].
+is reproducible. The repository contains the source data, code, figure
+scripts, and build instructions [@peng2011reproducible]. The archived
+edition is available at [Zenodo](https://doi.org/10.5281/zenodo.20286171).
 
 The manuscript uses a four-lens nested-systems structure rather than a
 single strict chronology. Space, Time, People, and Ideas each gather
