@@ -40,61 +40,43 @@ This distinction matters because the Census Bureau counts people in
 correctional facilities through its Group Quarters Enumeration, a
 separate operation for facilities such as prisons, college housing,
 nursing facilities, residential treatment centers, and military barracks
-[@census_group_quarters_2020]. For Crescent City, the decennial total is
-therefore a legal-population count, not a direct measure of the free
-household community available to staff schools, buy homes, or support
-retail corridors.
+[@census_group_quarters_2020]. Crescent City's decennial total
+therefore includes both household and group-quarters residents.
 
 ### The 2020 Census and Community Composition
 
-The 2020 decennial census recorded Crescent City's resident
-population at 6,673 ([@fig:population_trend]), with the broader Del Norte
-County population at 27,743 [@uscb2020census]. The Crescent City
-total includes the inmate population of Pelican Bay State Prison,
-which is enumerated in the city as a Census Bureau "group quarters"
-facility. Excluding the prison population, the community population
-falls near 4,000--4,500, depending on the instrument and date,
-illustrating the magnitude of the decline relative to the
-mid-century county-seat trading-area peak [@uscb2020census; @cdcr_pbsp;
-@dof_e5_2026].
+The 2020 decennial census counted 6,673 residents in Crescent City
+([@fig:population_trend]) and 27,743 in Del Norte County. Of the city
+total, 3,825 lived in households and 2,848 lived in group quarters.
+The latter included 2,729 residents in the adult correctional
+facilities category [@dof_census_pl2020_del_norte].
 
-The community is older than the California average in county-level
-ACS/QuickFacts tables, though the city estimate is younger because the
-city and county instruments are not identical. Census QuickFacts reports
-a median age of approximately 37.5 in the city and 40.2 county-wide,
-with 18.9 percent of county residents over age 65 [@uscb2020census;
-@census_acs_moe_2026]. Median household income in Crescent City is
-reported at approximately \$35,540 — less than 40 percent of the
-California median of about \$91,000 — and 17.2 percent of individuals
-(13.8 percent of families) live below the federal poverty threshold
-[@uscb2020census]. The county sex ratio, approximately 118 males per
-100 females, is heavily skewed by the prison population.
+In the 2020–2024 American Community Survey (ACS) five-year estimates,
+Crescent City's median household income was \$35,540, less than 40
+percent of California's \$99,122 median. Both figures are in 2024
+dollars. The city estimate for persons in poverty was 17.2 percent,
+and the estimate for residents aged 65 or older was 12.2 percent
+[@uscb2020census; @uscb_quickfacts_california]. ACS estimates carry
+margins of error that matter when interpreting the figures for a
+small city [@census_acs_moe_2026].
 
-For that reason, the chapter treats decennial counts, California
-Department of Finance estimates, CDCR institutional data, and American
-Community Survey socioeconomic estimates as different instruments rather
-than interchangeable population facts. ACS income, poverty, age, and
-race estimates are valuable for a small rural county, but they carry
-margins of error that must be read as part of the number, especially
-when prison enumeration and small sample sizes interact
-[@census_acs_moe_2026]. The May 2026 Department of Finance E-5 release
-makes the distinction concrete: its provisional January 1, 2026 estimate
-puts Crescent City at 6,407 total residents, but separates that into
-4,034 household residents and 2,373 group-quarters residents; the county
-total is 26,339, with 2,512 people in group quarters [@dof_e5_2026].
-QuickFacts, by contrast, reports a July 1, 2024 city estimate of 6,209
-and warns that estimates from different sources are not directly
-comparable [@uscb2020census]. Read together, the sources show a town
-whose headline population is partly an institutional geography.
+The May 2026 California Department of Finance E-5 release gives a
+provisional January 1, 2026 estimate of 6,407 residents in Crescent
+City, including 4,034 household residents and 2,373 group-quarters
+residents. The county total is 26,339, including 2,512 residents in
+group quarters [@dof_e5_2026]. The federal Population Estimates
+Program's Vintage 2025 puts the city at 6,002 residents on July 1,
+2025, and 6,213 on July 1, 2024. The July 2024 figure was 6,209 in
+the earlier Vintage 2024 release [@uscb_popest_places_v2025;
+@uscb_popest_places_v2024]. The federal and state series have
+different reference dates and estimation methods.
 
-The community is racially diverse for a small rural California
-municipality. The 2020 city composition reported through Census
-QuickFacts is approximately 47.2 percent non-Hispanic White, 29.6
-percent Hispanic or Latino (of any race), and 10.2 percent Black or
-African American (a share again elevated by the prison enumeration),
-while the county-wide American Indian or Alaska Native share is 8.8
-percent [@uscb2020census]. The Tolowa Dee-ni' population, centered on the
-Smith River Rancheria approximately ten miles north of the city,
+In the 2020 decennial redistricting counts, 32.7 percent of city
+residents were Hispanic or Latino of any race. The non-Hispanic
+single-race shares included 42.4 percent White, 10.8 percent Black
+or African American, and 4.5 percent American Indian or Alaska Native
+[@dof_census_pl2020_del_norte]. The Tolowa Dee-ni' population, centered on
+the Smith River Rancheria approximately ten miles north of the city,
 constitutes the largest single tribal community in the county and is
 an integral part of the regional social fabric ([@sec:indigenous]). Recent
 decades have seen a modest influx of retirees and remote workers
@@ -108,4 +90,4 @@ whose main road can close at Last Chance Grade
 [@hcai_sutter_coast_hospital2026; @sutter_coast_hospital_2026;
 @reach_cal_ore_crescent_city].
 
-![Crescent City official city-population estimates from 1860 to 2026. Source basis: `data/population_data.csv`, derived from U.S. Census Bureau decennial counts, ACS estimates, and California Department of Finance E-5 estimates. The evidence class is mixed-instrument population enumeration. The plotted line combines unlike but explicitly labeled instruments, so it is a population-history aid, not a continuous demographic model. The visual peak appears in 2010 because Pelican Bay State Prison group quarters were fully embedded in the city count; the mid-century lumber-economy peak belongs to the broader county-seat trading-area series used in the economic-history chapter. The shaded blue band is a visual emphasis band, not a statistical confidence interval. The interpretive claim is that official city population is inseparable from institutional enumeration: the 2026 provisional Department of Finance point (6,407) remains elevated relative to the free household community because it includes 2,373 group-quarters residents, while the same release reports 4,034 household residents.](../../output/figures/population_trend.png){#fig:population_trend width=85%}
+![Crescent City official city-population estimates from 1860 to 2026. Source basis: `data/population_data.csv`, derived from U.S. Census Bureau decennial counts, ACS estimates, and California Department of Finance E-5 estimates. The evidence class is mixed-instrument population enumeration. The plotted line combines unlike but explicitly labeled instruments, so it is a population-history aid, not a continuous demographic model. The visual peak appears in 2010 because Pelican Bay State Prison group quarters were fully embedded in the city count; the mid-century lumber-economy peak belongs to the broader county-seat trading-area series used in the economic-history chapter. The shaded blue band is a visual emphasis band, not a statistical confidence interval. The interpretive claim is that group-quarters enumeration materially affects city population totals. The provisional January 1, 2026 Department of Finance estimate of 6,407 includes 2,373 group-quarters residents and 4,034 household residents.](../../output/figures/population_trend.png){#fig:population_trend width=85%}

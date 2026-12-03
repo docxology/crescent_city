@@ -6,10 +6,10 @@ The closure of the last major sawmill in 1994 and the parallel decline of
 commercial fishing forced Crescent City to confront an economic future
 without its two traditional pillars [@economic_history; @yaffee1994].
 By the mid-1990s, Del Norte County's unemployment rate stood at roughly
-two to three times the California average. The contemporary income gap
-remains visible in Census QuickFacts: median household income in
-Crescent City is reported at \$35,540, less than 40 percent of the
-California state median of approximately \$91,000 [@uscb2020census].
+two to three times the California average. The 2020–2024 ACS five-year
+estimates put Crescent City's median household income at \$35,540,
+less than 40 percent of the California median of \$99,122. Both
+figures are in 2024 dollars [@uscb2020census; @uscb_quickfacts_california].
 
 The community has pursued several strategies for diversification. Tourism
 — anchored by the Redwood National and State Parks, the Smith River, and
@@ -80,7 +80,7 @@ ordinary weeks as well as disasters [@opc2024_slr_guidance;
 @caltrans2026lcgtunnel; @crescentcity_housing_update2025].
 
 The 2020 decennial census recorded Crescent City's population at 6,673,
-with a Del Norte County total of 27,743 [@uscb2020census].
+with a Del Norte County total of 27,743 [@dof_census_pl2020_del_norte].
 The community continues to face persistent challenges in healthcare access
 (Sutter Coast Hospital is the local state-licensed general acute-care
 hospital, with forty-nine licensed beds), housing affordability, and

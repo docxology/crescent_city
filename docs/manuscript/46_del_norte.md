@@ -13,7 +13,7 @@ miles — larger than Rhode Island and smaller than Delaware — but the
 2020 Census counted only 27,743 residents. That combination of large
 area, low population, and difficult access remains the basic condition
 of local governance. Crescent City has served as the county seat since
-the county's establishment [@del_norte_history; @uscb2020census].
+the county's establishment [@del_norte_history; @dof_census_pl2020_del_norte].
 
 The county is governed by a five-member Board of Supervisors
 elected from single-member districts, with day-to-day administration
@@ -73,30 +73,25 @@ itself is the second-largest employer, followed by the Del Norte
 Unified School District, Sutter Coast Hospital, and federal
 land-management agencies [@cdcr_pbsp; @cities2019].
 
-The county's population is comparatively homogeneous by California
-standards, but the figures depend on the instrument being used. Census
-QuickFacts, combining decennial and ACS/Population Estimates Program
-tables, reports the 2020 race and Hispanic-origin shares as 62.0
-percent White, 8.8 percent American Indian or Alaska Native, 3.1
-percent Black or African American, 3.0 percent Asian, and 19.2 percent
-Hispanic or Latino (of any race). The American Indian and Black
-percentages are both elevated relative to the California state
-average — the AIAN share by the presence of the Tolowa Dee-ni'
-Nation, the Black share by the Pelican Bay State Prison group-
-quarters population. The median age is 40.2 (versus a California
-state median of 37.5), and 18.9 percent of residents are aged 65
-or older [@uscb2020census; @census_acs_moe_2026].
+In the 2020 decennial redistricting counts, 19.2 percent of Del Norte
+County residents were Hispanic or Latino of any race. The non-Hispanic
+single-race shares included 58.6 percent White, 7.7 percent American
+Indian or Alaska Native, 3.0 percent Black or African American, and
+3.0 percent Asian [@dof_census_pl2020_del_norte]. The Census Bureau's
+July 1, 2025 population estimates (Vintage 2025) put the share aged
+65 or older at 22.2 percent in Del Norte County and 17.5 percent
+statewide [@uscb_quickfacts_del_norte; @uscb_quickfacts_california].
 
-Median household income, educational attainment, and population
-growth all sit below California state averages: median household
-income in Del Norte is approximately \$54,000 (county-wide)
-versus a state median of approximately \$91,000; bachelor's-degree
-attainment is roughly half the state average; and the population
-has been flat to declining for most of the past three decades
-when decennial counts, ACS estimates, and Department of Finance city
-estimates are read together [@uscb2020census; @dof_e5_2026;
-@census_acs_moe_2026]. The structural causes — resource-economy collapse, geographic
-isolation, limited specialist labor markets, and the documented
+The 2020–2024 American Community Survey five-year estimates put median
+household income at \$67,058 in Del Norte County and \$99,122 in
+California, both in 2024 dollars. Among residents aged 25 and older,
+21.4 percent had a bachelor's degree or higher in Del Norte County
+and 37.1 percent statewide [@uscb_quickfacts_del_norte;
+@uscb_quickfacts_california]. The county's 2010 and 2020 decennial
+counts were 28,610 and 27,743. The July 1, 2025 federal population
+estimate for the county was 26,410 (Vintage 2025)
+[@uscb_quickfacts_del_norte]. The structural causes — resource-economy
+collapse, geographic isolation, limited specialist labor markets, and the documented
 "brain drain" of post-secondary students — are common to
 Pacific-coast rural counties from Curry County in Oregon south
 through Mendocino County, and constitute the demographic substrate
