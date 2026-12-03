@@ -86,9 +86,10 @@ Rural communities like Crescent City face documented public-health
 challenges: chronic disease, substance-use disorder, limited access to
 preventive care, and difficulty recruiting specialist providers in a
 small labor market [@uscb2020census; @dominici2020]. Isolation makes
-each problem harder. The county's 17.2 percent individual poverty rate
-([@sec:del_norte]) compounds the transportation, insurance, and staffing
-barriers to care.
+each problem harder. In Del Norte County, the Census Bureau's 2024
+Small Area Income and Poverty Estimates put 19.9 percent of people
+below the poverty threshold [@uscb_quickfacts_del_norte]. Poverty
+compounds the transportation, insurance, and staffing barriers to care.
 
 CHCF's regional market study for Humboldt and Del Norte counties gives
 that isolation a health-system mechanism: high poverty, severe shortages

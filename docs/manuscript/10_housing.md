@@ -80,12 +80,10 @@ closed-sale series, while the second is a city-level listing snapshot.
 Together they support the direction and scale of the affordability
 pressure, not a single precise market price [@uscb2020census].
 
-The community's structural housing affordability is shaped by the
-intersection of low household incomes (median approximately
-\$35,540 in Crescent City; [@sec:del_norte]) with limited new
-construction; the affordability gap is among the larger in rural
-California by the ratio of median home price to median household
-income.
+Low household incomes and limited new construction strain housing
+affordability. In the 2020–2024 American Community Survey five-year
+estimates, Crescent City's median household income was \$35,540
+in 2024 dollars [@uscb2020census].
 
 ### Tolowa Dee-ni' Housing Authority
 
