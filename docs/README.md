@@ -17,6 +17,7 @@ working instructions for this specific project.
 |---|---|
 | [index.md](index.md) | Task-oriented map for readers, maintainers, and reviewers |
 | [quickstart.md](quickstart.md) | Locked source tests, figures, and the pinned Template render |
+| [Interfaces](api/README.md) | Command and Python entry points, file contracts, and reader outputs |
 | [architecture.md](architecture.md) | Source boundaries, pipeline flow, data flow, and extension points |
 | [project_overview.md](project_overview.md) | Current manuscript shape, data/figure inventory, checks, and artifact map |
 | [data_dictionary.md](data_dictionary.md) | Data file roles, schemas, provenance fields, and update risk |
