@@ -10,6 +10,7 @@ research exemplar. Start with the task you are trying to complete.
 | Run the project for the first time | [quickstart.md](quickstart.md) | [project_overview.md](project_overview.md) |
 | Render the paper PDF | [rendering_and_outputs.md](rendering_and_outputs.md) | [publication_checklist.md](publication_checklist.md) |
 | Understand module boundaries | [architecture.md](architecture.md) | `../src/README.md`, `../scripts/README.md` |
+| Find command, Python or file interfaces | [API and artifact map](api/README.md) | [Rendering and outputs](rendering_and_outputs.md) |
 | Understand the data files | [data_dictionary.md](data_dictionary.md) | `../data/README.md`, [claim_ledger.md](claim_ledger.md) |
 | Check source provenance and ethics | [sources_provenance_ethics.md](sources_provenance_ethics.md) | [claim_ledger.md](claim_ledger.md), [source_refresh_workflow.md](source_refresh_workflow.md) |
 | Audit source-to-claim fit | [source_to_claim_audit.md](source_to_claim_audit.md) | [claim_ledger.md](claim_ledger.md), [sources_provenance_ethics.md](sources_provenance_ethics.md) |
