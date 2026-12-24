@@ -20,7 +20,7 @@ Pipeline behavior:
   `bibliography.reserve_keys` in [`config.yaml`](config.yaml). The allowlist
   keeps audited background sources out of the unused-entry count.
 
-The [`citation_density_above_floor`](../../src/pipeline.py) check enforces >= `prose.citation_density_min_per_1000` citations per 1000 words.
+The [`citation_density_above_floor`](../../src/pipeline.py) check enforces >= `prose.citation_density_min_per_1000` raw Pandoc citation occurrences per 1000 whitespace-delimited words. The shared [`citation_metrics.py`](../../src/citation_metrics.py) helper expands multi-key groups such as `[@a; @b]`, counts repeated citations again, and excludes cross-references such as `[@sec:…]`.
 
 ## Section labels
 

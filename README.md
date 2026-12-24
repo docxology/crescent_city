@@ -205,7 +205,7 @@ Every editorial-policy knob lives in `docs/manuscript/config.yaml`:
 |---|---|---|---|
 | `prose` | `target_grade_level_min` / `_max` | `12.0 / 20.0` | Acceptable Flesch-Kincaid Grade Level band |
 | `prose` | `long_sentence_threshold` | `35` | Words per sentence above which sentences are flagged |
-| `prose` | `citation_density_min_per_1000` | `3.0` | Minimum citations per 1000 words |
+| `prose` | `citation_density_min_per_1000` | `3.0` | Minimum raw Pandoc citation occurrences per 1000 words (multi-key groups expanded, cross-references excluded) |
 | `prose` | `require_h1_per_section` | `false` | Part files use H1 and chapter files use H2; cross-reference tests enforce anchors |
 | `prose` | `forbid_skipped_levels` | `true` | Heading levels must be contiguous |
 | `bibliography` | `references_path` | `docs/manuscript/references.bib` | Path to BibTeX file |
@@ -300,10 +300,11 @@ into temporary directories.
 
 ## License
 
-Manuscript text and rendered scholarly artifacts: CC BY 4.0. Source code: Apache License 2.0 (`LICENSE`). Data files sourced
-from federal and California state agencies (U.S. Census Bureau,
-USGS, NOAA, NPS, CDFW, OPC, Caltrans, CDCR): public domain or
-released under open-data licenses.
+License terms are path-specific:
+
+- **Source code** (`src/`, `scripts/`, `tests/`, `pyproject.toml`): Apache License 2.0 — see [`LICENSE`](LICENSE).
+- **Manuscript text, documentation prose, and rendered scholarly artifacts**: Creative Commons Attribution 4.0 International — see [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
+- **Data files** (`data/`): public domain or released under open-data licenses from their originating federal and California state agencies (U.S. Census Bureau, USGS, NOAA, NPS, CDFW, OPC, Caltrans, CDCR), as recorded by per-file provenance in [`data/README.md`](data/README.md).
 
 ## Acknowledgments
 

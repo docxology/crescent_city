@@ -78,7 +78,8 @@ important fields are:
 | `total_words` | Prose-analysis word count |
 | `unique_citations` | Unique cited BibTeX keys |
 | `avg_fkgl` | Average Flesch-Kincaid Grade Level |
-| `citation_density` | Citation tokens per 1,000 words |
+| `citation_density` | Raw Pandoc citation occurrences per 1,000 words (multi-key groups expanded, repeats preserved) |
+| `citation_occurrences` | Total citation occurrences counted by the shared metric |
 | `figures_generated` | Number of figures generated |
 | `figures_ok` | Whether batched figure generation completed |
 | `checks` | Per-gate boolean results |

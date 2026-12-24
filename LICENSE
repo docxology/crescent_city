@@ -1,8 +1,15 @@
 Copyright 2026 Daniel Ari Friedman
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use files in this project's source tree except in compliance with the License.
-You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+The source code and scripts in this repository — including files under
+`src/`, `scripts/`, and `tests/` — are licensed under the Apache License,
+Version 2.0 (the "License"); you may not use those files except in
+compliance with the License. You may obtain a copy of the License at
+http://www.apache.org/licenses/LICENSE-2.0
+
+Manuscript text, documentation prose, and rendered scholarly artifacts
+are licensed under the Creative Commons Attribution 4.0 International
+License; see `LICENSE-CC-BY-4.0`. Data files retain the public-domain or
+open-data status of their originating agencies.
 
 Apache License
                            Version 2.0, January 2004

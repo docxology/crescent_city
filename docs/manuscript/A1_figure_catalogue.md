@@ -182,13 +182,16 @@ historical evidence.
 > *Evidence class*: automated citation-coverage metric.
 > *Source freshness*: periodic; regenerate after manuscript or citation
 > changes. *Reader risk*: medium.
-> *Long description*: Horizontal bars compare citation tokens per
-> thousand words by section against the configured floor so reviewers
-> can identify evidence-coverage gaps before claim-fit review.
-> *Encoding*: horizontal bars show citations per 1,000 words by source
-> section; color marks sections above or below the configured floor of 3;
-> part-grouped panels reduce visual overload and the wrapped footer states
-> the counting limitation.
+> *Long description*: Horizontal bars compare Pandoc citation
+> occurrences per thousand words by section against the configured floor
+> so reviewers can identify evidence-coverage gaps before claim-fit
+> review. Multi-key citation groups are expanded and repeated citations
+> count again.
+> *Encoding*: horizontal bars show citation occurrences per 1,000 words
+> by source section; color marks sections above or below the floor
+> configured in `docs/manuscript/config.yaml`; part-grouped panels
+> reduce visual overload and the wrapped footer states the counting
+> definition.
 > *Interpretive claim*: every narrative section exceeds the floor; the
 > Indigenous-history and tsunami sections cluster near the upper bound.
 

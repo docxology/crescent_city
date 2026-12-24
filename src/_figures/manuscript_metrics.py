@@ -17,6 +17,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
 import numpy as np
+import yaml
+
+from src.citation_metrics import citation_density
 
 from ._io import save_figure
 from ._style import PALETTE, add_wrapped_footer
@@ -325,23 +328,42 @@ def plot_readability_metrics(manuscript_dir: Path, output_dir: Path) -> Path:
     return save_figure(fig, "readability_metrics", output_dir)
 
 
-def plot_citation_density(manuscript_dir: Path, output_dir: Path) -> Path:
-    """Citations per 1,000 words by section, with the configured floor at 3.
+def _configured_citation_floor(manuscript_dir: Path) -> float:
+    """Read ``prose.citation_density_min_per_1000`` from the manuscript config."""
+    config_path = manuscript_dir / "config.yaml"
+    default = 3.0
+    if not config_path.is_file():
+        return default
+    data = yaml.safe_load(config_path.read_text(encoding="utf-8")) or {}
+    prose = data.get("prose") or {}
+    return float(prose.get("citation_density_min_per_1000", default))
 
-    A rough proxy: counts ``[@`` tokens, which catches Pandoc-style citations
-    but undercounts semicolon-separated multi-citation groups (each counted
-    once per opening bracket). Good enough for trend visualization.
+
+def plot_citation_density(
+    manuscript_dir: Path,
+    output_dir: Path,
+    *,
+    citation_density_min_per_1000: float | None = None,
+) -> Path:
+    """Raw Pandoc citation occurrences per 1,000 words by section.
+
+    Uses :func:`src.citation_metrics.citation_density`, so multi-key groups
+    are expanded and repeated citations count each time. The floor defaults
+    to ``prose.citation_density_min_per_1000`` in the manuscript's
+    ``config.yaml``.
     """
+    floor = (
+        _configured_citation_floor(manuscript_dir)
+        if citation_density_min_per_1000 is None
+        else citation_density_min_per_1000
+    )
     records = _section_records(manuscript_dir)
     densities: list[float] = []
     for rec in records:
         text = rec.path.read_text(encoding="utf-8")
         if text.startswith("[comment]:"):
             continue
-        words = max(len(text.split()), 1)
-        cites = max(text.count("[@"), 0)
-        density = (cites / words) * 1000
-        densities.append(density)
+        densities.append(citation_density(text))
 
     spans = _part_spans(records)
     max_density = max(densities)
@@ -351,9 +373,9 @@ def plot_citation_density(manuscript_dir: Path, output_dir: Path) -> Path:
         subset = records[start : end + 1]
         subset_densities = densities[start : end + 1]
         y = np.arange(len(subset))
-        colors = [PALETTE["green"] if value >= 3 else PALETTE["red"] for value in subset_densities]
+        colors = [PALETTE["green"] if value >= floor else PALETTE["red"] for value in subset_densities]
         ax.barh(y, subset_densities, color=colors, alpha=0.78, edgecolor="white", linewidth=0.7)
-        ax.axvline(3, color=PALETTE["red"], linestyle="--", linewidth=1.2, alpha=0.82)
+        ax.axvline(floor, color=PALETTE["red"], linestyle="--", linewidth=1.2, alpha=0.82)
         ax.set_xlim(0, max_density * 1.18)
         ax.set_yticks(y)
         ax.set_yticklabels(
@@ -380,13 +402,13 @@ def plot_citation_density(manuscript_dir: Path, output_dir: Path) -> Path:
         ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda x, _: f"{x:.1f}"))
     fig.supxlabel("Citations / 1,000 Words", fontsize=14, fontweight="bold", y=0.052)
     fig.suptitle("Crescent City History: Citation Density by Source Section", fontsize=18.5, fontweight="bold", y=0.975)
-    axes[0].plot([], [], color=PALETTE["red"], linestyle="--", linewidth=1.2, label="Floor: 3 / 1k")
+    axes[0].plot([], [], color=PALETTE["red"], linestyle="--", linewidth=1.2, label=f"Floor: {floor:g} / 1k")
 
     axes[0].legend(fontsize=9.6, loc="upper left")
     _add_metric_footer(
         fig,
-        "Source basis: Pandoc-style citation tokens in manuscript source sections. Multi-source citation clusters are counted by bracket, "
-        "so the plot is a conservative density check rather than a bibliography audit.",
+        "Source basis: Pandoc-style citation occurrences in manuscript source sections. Each key in a citation group counts, "
+        "cross-references are excluded, and repeated citations count again.",
     )
 
     fig.subplots_adjust(left=0.16, right=0.965, bottom=0.095, top=0.93)

@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests and strict pipeline
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+      TEMPLATE_REPO_ROOT: ${{ github.workspace }}/template
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check out pinned Template revision
+        uses: actions/checkout@v4
+        with:
+          repository: docxology/template
+          ref: 87704feae0a4490ef7dad9c931d268e8c30273c2
+          path: template
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install project environment
+        run: uv sync --locked --extra dev --python 3.14
+
+      - name: Install pronunciation dictionary
+        run: |
+          mkdir -p .venv/share/nltk_data/corpora
+          curl -fsSLo .venv/share/nltk_data/corpora/cmudict.zip \
+            https://raw.githubusercontent.com/nltk/nltk_data/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/packages/corpora/cmudict.zip
+          echo "d07cca47fd72ad32ea9d8ad1219f85301eeaf4568f8b6b73747506a71fb5afd6  .venv/share/nltk_data/corpora/cmudict.zip" | sha256sum -c -
+          .venv/bin/python -m zipfile -e .venv/share/nltk_data/corpora/cmudict.zip .venv/share/nltk_data/corpora
+
+      - name: Run tests
+        run: .venv/bin/python -m pytest tests/ -q
+
+      - name: Run strict pipeline
+        run: .venv/bin/python scripts/run_history_pipeline.py --strict
+
+      - name: Check working tree stays clean
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            exit 1
+          fi

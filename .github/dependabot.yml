@@ -1,10 +1,8 @@
-# Dependabot — version updates for the manifest this repository ships.
+# Dependabot — version updates for the manifests this repository ships.
 # pip: the root pyproject.toml / uv.lock pair, which carries every one of this repository's alerts.
-# No github-actions entry: the tree tracks no workflow files, so such an entry would name
-# something that does not exist.
+# github-actions: the workflow under .github/workflows/.
 # Archived paths: The tree contains no directory matching archive / archived / deprecated / legacy / old / attic / `_archive`, so no path is excluded and none is silently watched.
-# Hosted CI cannot run here (private-partition billing lapse); the shape below is validated
-# locally against the tracked tree before merge.
+# CI runs .github/workflows/ci.yml on every pull request, including Dependabot updates.
 version: 2
 updates:
   - package-ecosystem: "pip"
@@ -18,3 +16,11 @@ updates:
     groups:
       python:
         patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5

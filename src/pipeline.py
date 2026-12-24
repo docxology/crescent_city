@@ -44,6 +44,7 @@ from infrastructure.prose.report import (  # noqa: E402
 )
 
 from src.checks import CheckResult  # noqa: E402
+from src.citation_metrics import citation_density_for_files  # noqa: E402
 from src.config import ProjectConfig, load_project_config  # noqa: E402
 from src.figures import generate_all_figures  # noqa: E402
 from src.report import write_review_report  # noqa: E402
@@ -88,14 +89,15 @@ def _resolve_project_path(project_dir: Path, path: Path | str) -> Path:
 
 
 def _load_config(config_path: Path | None = None) -> ProjectConfig:
-    """Load :class:`ProjectConfig`.
+    """Load :class:`ProjectConfig` from ``docs/manuscript/config.yaml`` or *config_path*.
 
-    Defaults to ``docs/manuscript/config.yaml`` adjacent to this project; tests can
-    pass a custom path to drive failure scenarios without monkeypatching.
+    A missing file is always an error: the pipeline must never silently fall
+    back to dataclass defaults, because those defaults can differ from the
+    checked-in editorial policy (for example ``require_h1_per_section``).
     """
     path = config_path or CONFIG_PATH
-    if not path.exists():
-        return ProjectConfig(title="Crescent City History")
+    if not path.is_file():
+        raise FileNotFoundError(f"Configuration file not found: {path}")
     return load_project_config(path)
 
 
@@ -181,7 +183,11 @@ def run_figures_only(
     """Generate figures without running prose or bibliography checks."""
     project_dir = _resolve_project_dir(project_root)
     cfg_path = _resolve_config_path(project_dir, config_path)
-    cfg = _load_config(cfg_path)
+    try:
+        cfg = _load_config(cfg_path)
+    except FileNotFoundError as exc:
+        print(f"❌  {exc}")
+        return 1
     manuscript_dir = _resolve_project_path(project_dir, cfg.manuscript_dir)
     figures_dir = project_dir / "output" / "figures"
     data_dir = project_dir / "data"
@@ -218,9 +224,13 @@ def run_pipeline(
     """
     project_dir = _resolve_project_dir(project_root)
     output_dir = project_dir / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
     cfg_path = _resolve_config_path(project_dir, config_path)
-    cfg = _load_config(cfg_path)
+    try:
+        cfg = _load_config(cfg_path)
+    except FileNotFoundError as exc:
+        print(f"❌  {exc}")
+        return 1
+    output_dir.mkdir(parents=True, exist_ok=True)
     manuscript_dir = _resolve_project_path(project_dir, cfg.manuscript_dir)
     data_dir = project_dir / "data"
 
@@ -255,10 +265,11 @@ def run_pipeline(
         )
     )
 
-    # Check: Citation density
+    # Check: Citation density. Shared definition: raw Pandoc citation
+    # occurrences (multi-key groups expanded, repeats preserved) per 1,000
+    # whitespace-delimited words. See src/citation_metrics.py.
     n_cites = len(report.citation_keys)
-    n_words = max(report.total_words, 1)
-    density = (n_cites / n_words) * 1000
+    n_occurrences, density = citation_density_for_files(files)
     density_floor = cfg.prose.citation_density_min_per_1000
     density_ok = density >= density_floor
     checks.append(
@@ -329,6 +340,7 @@ def run_pipeline(
         "checks_total": checks_total,
         "total_words": report.total_words,
         "unique_citations": n_cites,
+        "citation_occurrences": n_occurrences,
         "avg_fkgl": round(report.avg_flesch_kincaid_grade, 2),
         "citation_density": round(density, 2),
         "figures_generated": len(pngs),
