@@ -2,8 +2,9 @@
 
 This guide describes the environment needed to reproduce the Crescent
 City checks, figures, metadata, PDF, and copied release artifacts. It
-documents the current path; it does not introduce a container, CI job, or
-new dependency source.
+documents the current path. Source tests and the strict pipeline also
+run in `.github/workflows/ci.yml`; full PDF rendering still requires the
+local toolchain described below.
 
 ## Supported working paths
 

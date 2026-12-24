@@ -51,6 +51,7 @@ def test_write_citation_cff_round_trip(tmp_path: Path) -> None:
     assert parsed["version"] == "0.9.1"
     assert parsed["doi"] == "10.5281/zenodo.000001"
     assert parsed["license"] == "CC-BY-4.0"
+    assert parsed["license-url"] == "https://github.com/docxology/crescent_city/blob/main/LICENSE-CC-BY-4.0"
     assert parsed["repository-code"] == "https://github.com/docxology/crescent_city"
     assert parsed["authors"][0]["family-names"] == "Lovelace"
     assert parsed["authors"][0]["given-names"] == "Ada"

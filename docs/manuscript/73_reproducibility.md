@@ -184,11 +184,12 @@ not accumulate a quiet shadow bibliography.
 
 ### Licenses for Text, Code, Data, and Artifacts
 
-All manuscript text and rendered scholarly artifacts are released
-under CC BY 4.0. Data files sourced from government agencies (USGS,
+All manuscript text, documentation prose, and rendered scholarly
+artifacts are released under CC BY 4.0 (see `LICENSE-CC-BY-4.0` at the
+repository root). Data files sourced from government agencies (USGS,
 NOAA, Census Bureau, NPS, CDFW, OPC) are in the public domain or
-released under open-data licenses. Source code is released under the
-Apache License 2.0.
+released under open-data licenses. Source code and scripts are released
+under the Apache License 2.0 (see `LICENSE`).
 
 No human-subjects research was conducted; no Institutional
 Review Board approval was required. All Indigenous cultural

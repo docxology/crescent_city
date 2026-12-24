@@ -111,6 +111,7 @@ def write_citation_cff(
         "authors": _authors_from_config(list(config.get("authors") or [])),
         "keywords": list(config.get("keywords") or []),
         "license": _publication_license(config),
+        "license-url": f"{repo_url.rstrip('/')}/blob/main/LICENSE-CC-BY-4.0",
         "repository-code": repo_url,
         "type": "dataset",  # manuscript + reproducible figure pipeline
     }
@@ -132,6 +133,7 @@ def write_citation_cff(
         "version",
         "date-released",
         "license",
+        "license-url",
         "repository-code",
         "type",
     ):

@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
 import yaml
 
 
@@ -49,6 +50,31 @@ class TestPipelineUnit:
         results = {c.name: c.passed for c in checks}
         assert results["no_skipped_heading_levels"] is False
         assert results["every_file_has_h1"] is False
+
+    def test_missing_config_file_fails_loudly(self, tmp_path: Path, capsys) -> None:
+        """A missing --config path must be an error, not a silent default fallback."""
+        from src import pipeline as pl
+
+        missing = tmp_path / "does-not-exist.yaml"
+        rc = pl.run_pipeline(strict=True, config_path=missing)
+        assert rc == 1
+        assert str(missing) in capsys.readouterr().out
+
+    def test_missing_config_file_raises_from_helper(self, tmp_path: Path) -> None:
+        from src import pipeline as pl
+
+        with pytest.raises(FileNotFoundError, match="does-not-exist.yaml"):
+            pl._load_config(tmp_path / "does-not-exist.yaml")
+
+    def test_valid_config_path_is_used(self, tmp_path: Path) -> None:
+        from src import pipeline as pl
+
+        cfg_path = tmp_path / "config.yaml"
+        cfg_path.write_text(
+            yaml.safe_dump({"paper": {"title": "Custom Title"}}, sort_keys=False),
+            encoding="utf-8",
+        )
+        assert pl._load_config(cfg_path).title == "Custom Title"
 
     def test_strict_mode_exits_nonzero_on_failure(self, tmp_path: Path) -> None:
         """Strict mode must return 1 when any check fails (no mocks)."""
