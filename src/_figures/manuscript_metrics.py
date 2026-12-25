@@ -357,12 +357,13 @@ def plot_citation_density(
         if citation_density_min_per_1000 is None
         else citation_density_min_per_1000
     )
-    records = _section_records(manuscript_dir)
+    records: list[_SectionRecord] = []
     densities: list[float] = []
-    for rec in records:
+    for rec in _section_records(manuscript_dir):
         text = rec.path.read_text(encoding="utf-8")
         if text.startswith("[comment]:"):
             continue
+        records.append(rec)
         densities.append(citation_density(text))
 
     spans = _part_spans(records)

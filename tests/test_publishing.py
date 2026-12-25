@@ -108,3 +108,20 @@ def test_publishing_handles_missing_optional_keys(tmp_path: Path) -> None:
     assert "doi" not in parsed
     payload = json.loads(zen.read_text())
     assert "doi" not in payload["metadata"]
+
+
+def test_root_citation_cff_matches_generated_metadata(tmp_path: Path, project_root: Path) -> None:
+    from src.publishing import write_citation_cff
+
+    config = yaml.safe_load(
+        (project_root / "docs" / "manuscript" / "config.yaml").read_text(encoding="utf-8")
+    )
+    generated = tmp_path / "CITATION.cff"
+    write_citation_cff(config, generated)
+
+    checked_in = yaml.safe_load((project_root / "CITATION.cff").read_text(encoding="utf-8"))
+    expected = yaml.safe_load(generated.read_text(encoding="utf-8"))
+
+    assert checked_in == expected
+    for field in ("title", "version", "date-released", "doi", "keywords"):
+        assert checked_in.get(field)
