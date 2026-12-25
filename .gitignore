@@ -7,3 +7,4 @@ __pycache__/
 src/crescent_city.egg-info/
 *.pyc
 .benchmarks/
+/template/

@@ -100,6 +100,23 @@ class TestCitations:
         assert figure_density == pytest.approx(3 / len(("# Section\n\n" + text).split()) * 1000)
         assert "Floor: 0.5 / 1k" in svg_text
 
+    def test_plot_citation_density_skips_pandoc_comment_sections(self, tmp_path: Path) -> None:
+        from src._figures.manuscript_metrics import plot_citation_density
+
+        manuscript = tmp_path / "manuscript"
+        manuscript.mkdir()
+        (manuscript / "00_comment.md").write_text("[comment]: # (Generated header)\n", encoding="utf-8")
+        (manuscript / "01_section.md").write_text("# Section\n\nOne [@alpha].\n", encoding="utf-8")
+        (manuscript / "config.yaml").write_text(
+            "prose:\n  citation_density_min_per_1000: 0.5\n", encoding="utf-8"
+        )
+
+        svg = plot_citation_density(manuscript, tmp_path / "out")
+        svg_text = Path(svg).with_suffix(".svg").read_text(encoding="utf-8")
+
+        assert "01. Section" in svg_text
+        assert "00_comment" not in svg_text
+
     def test_unique_citation_count(self, manuscript_dir: Path) -> None:
         from src.citation_metrics import extract_citation_occurrences
 
