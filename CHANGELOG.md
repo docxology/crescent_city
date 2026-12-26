@@ -101,7 +101,7 @@ the manuscript itself is versioned by the `paper.version` field in
   1860 population claim now cites its census/economic-history data
   basis explicitly.
 
-## [1.0] — 2026-05-10
+## [1.0.0] — 2026-05-10
 
 ### Initial canonical release
 
