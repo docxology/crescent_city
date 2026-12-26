@@ -1,4 +1,4 @@
-# API index — compliance-crescent_city
+# API index — crescent_city
 
 Generated-by-hand starting point; refine with the repository's real public API.
 

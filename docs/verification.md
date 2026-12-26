@@ -1,4 +1,4 @@
-# Verification — compliance-crescent_city
+# Verification — crescent_city
 
 Run these checks from a clean checkout:
 

@@ -1,11 +1,11 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "compliance-crescent_city",
+  "name": "crescent_city",
   "description": "A comprehensive, reproducible scholarly history of Crescent City, California \u2014 from twelve generations of Tolowa Dee-ni' habitation through the genocidal settlement era, the 130-year industrial timber and fishing economy, the 1964 Alaska tsunami that destroyed the downtown, and i",
   "version": "1.0.0",
   "license": "https://spdx.org/licenses/Apache-2.0",
-  "codeRepository": "https://github.com/docxology/compliance-crescent_city",
+  "codeRepository": "https://github.com/docxology/crescent_city",
   "author": [
     {
       "@type": "Person",

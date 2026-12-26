@@ -1,4 +1,4 @@
-# Documentation index — compliance-crescent_city
+# Documentation index — crescent_city
 
 | Document | Purpose |
 | --- | --- |
