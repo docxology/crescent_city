@@ -79,3 +79,64 @@ report:
   include_per_file_table: true
   include_outline: true
   include_quality_flags: true
+
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02_space.md
+  - 03_environment.md
+  - 04_cascadia.md
+  - 05_sea_level_rise.md
+  - 06_smith_river_ecology.md
+  - 07_redwood_parks.md
+  - 08_oil_spill.md
+  - 09_seawall_engineering.md
+  - 10_housing.md
+  - 11_transportation.md
+  - 20_time.md
+  - 21_archaeology.md
+  - 22_contact.md
+  - 23_early_settlement.md
+  - 24_gold_rush.md
+  - 25_lumber.md
+  - 26_lumber_technology.md
+  - 27_fishing.md
+  - 28_railroad.md
+  - 29_economic_history.md
+  - 30_agriculture.md
+  - 31_tsunami.md
+  - 32_tsunami_context.md
+  - 33_tohoku.md
+  - 34_wildfire.md
+  - 35_currents.md
+  - 40_people.md
+  - 41_indigenous.md
+  - 42_nee_dash.md
+  - 43_neighboring_tribes.md
+  - 44_immigrant_communities.md
+  - 45_governance.md
+  - 46_del_norte.md
+  - 47_military.md
+  - 48_world_war_ii.md
+  - 49_education.md
+  - 50_religion.md
+  - 51_demographics.md
+  - 52_healthcare_social_services.md
+  - 60_ideas.md
+  - 61_zoning.md
+  - 62_resilience.md
+  - 63_klamath_dam_removal.md
+  - 64_jefferson.md
+  - 65_modern.md
+  - 66_culture.md
+  - 67_arts.md
+  - 68_tourism.md
+  - 69_klamath_knot.md
+  - 70_conclusion.md
+  - 71_timeline.md
+  - 72_methodology.md
+  - 73_reproducibility.md
+  - 99_references.md
+  - A1_figure_catalogue.md
+  - A2_glossary.md
+  - A3_quadruplicate.md
