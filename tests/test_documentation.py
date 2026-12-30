@@ -24,6 +24,7 @@ _CANONICAL_AUDIT_DOCS = (
 def _project_docs(project_root: Path) -> list[Path]:
     docs = [project_root / "README.md", project_root / "AGENTS.md", project_root / "docs" / "manuscript" / "SYNTAX.md"]
     docs.extend(sorted((project_root / "docs").glob("*.md")))
+    docs.extend(sorted((project_root / "docs" / "api").glob("*.md")))
     for dirname in _DOC_DIRS:
         docs.extend([project_root / dirname / "README.md", project_root / dirname / "AGENTS.md"])
     return sorted(set(docs))
@@ -218,3 +219,24 @@ def test_source_to_claim_audit_covers_every_manuscript_file(project_root: Path) 
         if path.name not in support_files and path.name not in audit
     ]
     assert not missing, "source_to_claim_audit.md omits manuscript files: " + ", ".join(missing)
+
+
+def test_api_index_covers_exports_and_cli(project_root: Path) -> None:
+    import subprocess
+    import sys
+
+    import src
+
+    page = (project_root / "docs" / "api" / "index.md").read_text(encoding="utf-8")
+    help_text = subprocess.check_output(
+        [sys.executable, "scripts/run_history_pipeline.py", "--help"],
+        cwd=project_root,
+        text=True,
+    )
+    flags = set(re.findall(r"--[a-z][a-z-]*", help_text))
+    assert flags
+    for flag in flags:
+        assert flag in page
+    for symbol in src.__all__:
+        assert re.search(rf"\b{symbol}\b", page), symbol
+    assert "FIGURE_REGISTRY" in page

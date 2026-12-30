@@ -3,6 +3,7 @@
 standard: docxology-public-repository-standard
 standard_version: "0.1.0"
 inherits: docxology/template
+repository_url: https://github.com/docxology/crescent_city
 
 required_files:
   - README.md
@@ -56,7 +57,7 @@ versioning:
 api_docs:
   directory: docs/api
   generated_index: docs/api/index.md
-  command: "python scripts/build_api_docs.py --check"
+  command: "python -m pytest tests/test_documentation.py -q"
 
 severity_levels:
   - critical

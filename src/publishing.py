@@ -87,6 +87,22 @@ def _authors_from_config(authors_block: list[Mapping[str, Any]]) -> list[dict[st
     return cff_authors
 
 
+def _release_fields(config: Config) -> tuple[str | None, str | None]:
+    """Read only the current edition's DOI and verified publication date."""
+    publication = config.get("publication", {}) or {}
+    doi = publication.get("doi")
+    released = publication.get("date_released")
+    archive = publication.get("archived_manuscript", {}) or {}
+    if publication.get("release_status") in {"unreleased", "source"} and (doi or released):
+        raise ValueError("An unreleased manuscript cannot declare a release date or DOI")
+    if publication.get("release_status") == "released" and not (doi and released):
+        raise ValueError("A released manuscript requires its own DOI and release date")
+    if doi and doi == archive.get("doi"):
+        raise ValueError("The archived manuscript DOI belongs to a different edition")
+    release_date = date.fromisoformat(str(released)).isoformat() if released else None
+    return str(doi) if doi else None, release_date
+
+
 def write_citation_cff(
     config: Config,
     output_path: Path,
@@ -100,14 +116,14 @@ def write_citation_cff(
     valid file.
     """
     paper = config.get("paper", {}) or {}
-    publication = config.get("publication", {}) or {}
+    doi, released = _release_fields(config)
     repo_url = _repository_url(config, repository_url)
     cff = {
         "cff-version": "1.2.0",
         "message": "If you use this manuscript or its build pipeline, please cite as below.",
         "title": str(paper.get("title") or "Untitled"),
         "version": str(paper.get("version") or "0.0.0"),
-        "date-released": str(publication.get("year") or date.today().year) + "-01-01",
+        "date-released": released,
         "authors": _authors_from_config(list(config.get("authors") or [])),
         "keywords": list(config.get("keywords") or []),
         "license": _publication_license(config),
@@ -115,7 +131,6 @@ def write_citation_cff(
         "repository-code": repo_url,
         "type": "dataset",  # manuscript + reproducible figure pipeline
     }
-    doi = publication.get("doi")
     if doi:
         cff["doi"] = str(doi)
 
@@ -170,7 +185,7 @@ def write_zenodo_metadata(
 ) -> Path:
     """Emit a Zenodo-API-shaped metadata payload at *output_path*."""
     paper = config.get("paper", {}) or {}
-    publication = config.get("publication", {}) or {}
+    doi, released = _release_fields(config)
     metadata_blk = config.get("metadata", {}) or {}
     repo_url = _repository_url(config)
     base_description = str(paper.get("subtitle") or paper.get("title") or "")
@@ -194,7 +209,6 @@ def write_zenodo_metadata(
             "description": description,
             "upload_type": "publication",
             "publication_type": "report",
-            "publication_date": str(publication.get("year") or date.today().year) + "-01-01",
             "creators": creators,
             "keywords": list(config.get("keywords") or []),
             "license": _publication_license(config).lower().replace(" ", "-"),
@@ -202,7 +216,8 @@ def write_zenodo_metadata(
             "language": str(metadata_blk.get("language") or "en"),
         }
     }
-    doi = publication.get("doi")
+    if released:
+        payload["metadata"]["publication_date"] = released
     if doi:
         payload["metadata"]["doi"] = str(doi)
 
@@ -223,13 +238,14 @@ def write_bibtex_self_citation(
     publication = config.get("publication", {}) or {}
     repo_url = _repository_url(config)
     authors = [str(a.get("name") or "").strip() for a in list(config.get("authors") or []) if a.get("name")]
+    doi, released = _release_fields(config)
     md = PublicationMetadata(
         title=str(paper.get("title") or "Untitled"),
         authors=authors,
         abstract=str(paper.get("subtitle") or ""),
         keywords=list(config.get("keywords") or []),
-        doi=str(publication["doi"]) if publication.get("doi") else None,
-        publication_date=str(publication.get("year") or date.today().year),
+        doi=doi,
+        publication_date=released or str(publication.get("year") or date.today().year),
         license=_publication_license(config),
         repository_url=repo_url,
     )

@@ -96,11 +96,61 @@ class TestPublishingArtifacts:
         self_citation = (output_dir / "self_citation.bib").read_text()
         assert cfg["paper"]["title"] in cff_body
         assert cfg["paper"]["version"] in cff_body
-        assert cfg["publication"]["doi"] in cff_body
-        assert cfg["publication"]["repository_url"] in cff_body
-        assert cfg["publication"]["doi"] == zenodo["metadata"]["doi"]
+        cff = yaml.safe_load(cff_body)
+        pub = cfg["publication"]
+        assert cff["version"] == zenodo["metadata"]["version"] == cfg["paper"]["version"]
+        assert pub["repository_url"] in cff_body
+        assert pub["archived_manuscript"] == {"version": "1.0.0", "doi": "10.5281/zenodo.20286171"}
+        assert pub["archived_manuscript"]["doi"] not in cff_body + self_citation + json.dumps(zenodo)
+        if pub.get("release_status") == "unreleased":
+            assert not {"doi", "date-released"}.intersection(cff)
+            assert not {"doi", "publication_date"}.intersection(zenodo["metadata"])
+            assert "doi =" not in self_citation
+        else:
+            assert cff["doi"] == zenodo["metadata"]["doi"] == pub["doi"]
+            assert cff["date-released"] == zenodo["metadata"]["publication_date"] == pub["date_released"]
         assert cfg["publication"]["repository_url"] in zenodo["metadata"]["description"]
         assert cfg["publication"]["repository_url"] in self_citation
+
+
+def test_strict_rejects_stale_publication(tmp_path: Path, project_root: Path) -> None:
+    import yaml
+
+    from src.pipeline import run_pipeline
+
+    for directory in ("docs/manuscript", "data"):
+        shutil.copytree(project_root / directory, tmp_path / directory)
+    config_file = tmp_path / "docs/manuscript/config.yaml"
+    config = yaml.safe_load(config_file.read_text())
+    config["publication"]["doi"] = config["publication"]["archived_manuscript"]["doi"]
+    config_file.write_text(yaml.safe_dump(config))
+    output = tmp_path / "output"
+    output.mkdir()
+    names = ("CITATION.cff", "zenodo_metadata.json", "self_citation.bib")
+    for name in (*names, "notes.txt"):
+        (output / name).write_text("earlier " + name)
+
+    assert run_pipeline(strict=True, project_root=tmp_path) == 1
+    report = json.loads((output / "pipeline_report.json").read_text())
+    assert report["figures_ok"] and report["checks_passed"] == report["checks_total"]
+    assert not report["publishing_ok"] and "unreleased" in report["publishing_error"]
+    stale, = output.glob(".stale-publication-*")
+    for name in names:
+        assert not (output / name).exists()
+        assert (stale / name).read_text() == "earlier " + name
+    assert (output / "notes.txt").read_text() == "earlier notes.txt"
+
+
+def test_pipeline_refuses_linked_output(tmp_path: Path, manuscript_dir: Path) -> None:
+    from src.pipeline import run_pipeline
+
+    external = tmp_path / "elsewhere"
+    external.mkdir()
+    (external / "CITATION.cff").write_text("preserve")
+    (tmp_path / "output").symlink_to(external, target_is_directory=True)
+    assert run_pipeline(strict=True, project_root=tmp_path, config_path=manuscript_dir / "config.yaml") == 1
+    assert (external / "CITATION.cff").read_text() == "preserve"
+    assert list(external.iterdir()) == [external / "CITATION.cff"]
 
 
 class TestPDFProvenance:

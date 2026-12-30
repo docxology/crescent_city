@@ -1,13 +1,15 @@
 # Fork template — copy to config.yaml and replace TODO-OWNER values.
-# Derived from this repository's own docs/manuscript/config.yaml; structural
-# fields mirror the live config. See docs/manuscript/AGENTS.md for the token protocol.
+# Use your own draft date, version and repository URL. A fork has no
+# assigned DOI or prior manuscript until you establish those records.
+# See docs/manuscript/AGENTS.md for the token protocol.
 
 # crescent_city — configuration
 
 paper:
   title: "Crescent City in Living Waves"
   subtitle: "Space, Time, People, and Minds on the Southern Cascadian Coast"
-  version: "1.0.0"
+  version: "2026.12.29"
+  date: "2026-12-29"
 
 authors:
   - name: "TODO-OWNER: author name"
@@ -17,9 +19,9 @@ authors:
     corresponding: true
 
 publication:
-  doi: ""
+  release_status: unreleased
   year: "2026"
-  repository_url: "https://github.com/docxology/crescent_city"
+  repository_url: "https://github.com/TODO-OWNER/TODO-REPOSITORY"
 
 keywords:
   - "Crescent City"

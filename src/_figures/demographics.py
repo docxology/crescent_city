@@ -56,7 +56,7 @@ def plot_population_trend(output_dir: Path, pop_csv: Path | None = None) -> Path
     ax.annotate(
         f"Peak\n{int(peak['population_estimate']):,} ({int(peak['decade'])})",
         xy=(peak["decade"], peak["population_estimate"]),
-        xytext=(peak["decade"] + 18, peak["population_estimate"] + 850),
+        xytext=(peak["decade"] - 23, peak["population_estimate"] + 700),
         arrowprops=dict(arrowstyle="->", color=PALETTE["red"], lw=1.5),
         fontsize=13,
         color=PALETTE["red"],
@@ -75,7 +75,7 @@ def plot_population_trend(output_dir: Path, pop_csv: Path | None = None) -> Path
     ax.set_ylim(0, plot_df["population_estimate"].max() * 1.25)
     ax.grid(True, axis="y", alpha=0.30)
     ax.tick_params(axis="both", labelsize=11)
-    ax.legend(loc="upper right", fontsize=11)
+    ax.legend(loc="upper left", fontsize=11)
     annotate_source(
         ax,
         "U.S. Census 1860–2020; ACS 2023; CA DOF E-5 2026. Counts include Pelican Bay group quarters.",
@@ -228,7 +228,7 @@ def plot_extraction_decline(output_dir: Path, econ_history_csv: Path | None = No
     ax.annotate(
         "2020: ~2 lumber jobs, ~60 fishing jobs\n(post-extraction maintenance economy)",
         xy=(2020, 2),
-        xytext=(1952, 900),
+        xytext=(1973, 1080),
         arrowprops=dict(arrowstyle="->", color=PALETTE["red"], lw=1.5),
         fontsize=12,
         color="#333333",

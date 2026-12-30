@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -360,6 +361,138 @@ class TestSupportingModulesUnderCoverage:
         assert "Tolowa Dee-ni' Public Place Relationships" in tolowa_svg
         for forbidden in ("Latitude", "Longitude", "Yontocket Cemetery", "scale bar"):
             assert forbidden not in tolowa_svg
+
+    def test_climograph_keeps_wet_months_visible(self, tmp_path: Path) -> None:
+        import pandas as pd
+
+        from src.figures import plot_climograph
+
+        records = pd.read_csv(_PROJECT_DIR / "data" / "climate_normals_1991_2020.csv")
+        records.loc[records["month"] == 1, "wet_days_ge_0_01_in"] = 25
+        sample = tmp_path / "wet_month.csv"
+        records.to_csv(sample, index=False)
+        chart = plot_climograph(output_dir=tmp_path, climate_csv=sample)
+        svg = ET.parse(chart.with_suffix(".svg"))
+        points = svg.findall(".//{*}g[@id='axes_3']//{*}g[@clip-path]/{*}use")
+        rect = svg.find(".//{*}clipPath/{*}rect")
+        assert rect is not None and len(points) == len(records)
+        top = float(rect.attrib["y"])
+        assert all(top < float(p.attrib["y"]) < top + float(rect.attrib["height"]) for p in points)
+
+    def test_sea_level_legend_clears_all_scenario_rows(self, pipeline_artifacts, figures_dir: Path) -> None:
+        svg = ET.parse(figures_dir / "sea_level_scenarios.svg")
+        plot = svg.find(".//{*}clipPath/{*}rect")
+        legend = svg.find(".//{*}g[@id='legend_1']//{*}path")
+        assert plot is not None and legend is not None
+        # SVG y increases down the page. The complete legend belongs below the plot.
+        bottom = float(plot.attrib["y"]) + float(plot.attrib["height"])
+        corners = re.findall(r"[ML]\s+[\d.]+\s+([\d.]+)", legend.attrib["d"])
+        assert corners and min(map(float, corners)) > bottom
+
+    def test_cascadia_time_labels_follow_event_ages(self, pipeline_artifacts, figures_dir: Path) -> None:
+        svg = ET.parse(figures_dir / "cascadia_paleoseismology.svg")
+        x = {t.text: float(t.attrib["x"]) for t in svg.iter("{http://www.w3.org/2000/svg}text") if "x" in t.attrib}
+        # The caption specifies the present at left and 10,000 BP at right.
+        assert x["0"] < x["← PRESENT"] < x["T1"] < x["T19"] < x["DEEP PAST →"] < x["10000"]
+
+    def test_sea_level_central_values_are_filled(self, pipeline_artifacts, figures_dir: Path) -> None:
+        from src._figures._style import PALETTE
+
+        svg = ET.parse(figures_dir / "sea_level_scenarios.svg")
+        labels = " ".join(svg.getroot().itertext())
+        assert "0.36-2.89 ft, median 1.38 ft" in labels
+        assert "midpoint" not in labels
+        markers = svg.findall(".//{*}g[@clip-path]/{*}use")
+        assert len(markers) == 5
+        for marker, color in zip(markers, ("blue", "cyan", "green", "orange", "red"), strict=True):
+            assert f"fill: {PALETTE[color].lower()}" in marker.attrib["style"]
+
+    def test_hazard_descriptions_match_catalog(self, manuscript_dir: Path) -> None:
+        import csv
+
+        with (_PROJECT_DIR / "data" / "figure_provenance.csv").open(encoding="utf-8", newline="") as stream:
+            descriptions = {row["figure_name"]: row["long_description"] for row in csv.DictReader(stream)}
+        catalog = (manuscript_dir / "A1_figure_catalogue.md").read_text(encoding="utf-8")
+        for name in ("sea_level_scenarios", "tsunami_timeline"):
+            block = catalog.split(f"Figure entry — `{name}.png`", 1)[1]
+            text = block.split("*Long description*:", 1)[1].split("*Encoding*:", 1)[0]
+            assert " ".join(text.replace(">", "").split()) == descriptions[name]
+        assert "horizontal scale" in descriptions["sea_level_scenarios"]
+        assert "documented local damage or fatalities" in descriptions["tsunami_timeline"]
+        caption = (manuscript_dir / "05_sea_level_rise.md").read_text(encoding="utf-8")
+        assert "1.38 ft is the median" in caption
+
+    def test_tsunami_impact_markers_require_recorded_losses(self, pipeline_artifacts, figures_dir: Path) -> None:
+        import pandas as pd
+
+        from src._figures._style import PALETTE
+
+        events = pd.read_csv(_PROJECT_DIR / "data" / "tsunami_events.csv").sort_values("date")
+        svg = ET.parse(figures_dir / "tsunami_timeline.svg")
+        for i, event in enumerate(events.itertuples(index=False)):
+            marker = svg.find(f".//{{*}}g[@id='tsunami-event-{i}']//{{*}}use")
+            assert marker is not None
+            losses = pd.to_numeric([event.deaths, event.damage_2024usd], errors="coerce")
+            red = f"fill: {PALETTE['red'].lower()}" in marker.attrib["style"]
+            assert red == any(value > 0 for value in losses), event.tsunami
+            if event.tsunami == "1700_Cascadia":
+                assert f"fill: {PALETTE['blue'].lower()}" in marker.attrib["style"]
+        assert "Local damage and deaths unknown" in " ".join(svg.getroot().itertext())
+
+    def test_health_arrowheads_clear_service_boxes(self, pipeline_artifacts, figures_dir: Path) -> None:
+        import csv
+
+        def points(path: ET.Element) -> list[tuple[float, float]]:
+            values = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", path.attrib["d"])]
+            return list(zip(values[::2], values[1::2], strict=True))
+
+        svg = ET.parse(figures_dir / "rural_health_access_network.svg")
+        boxes = []
+        for group in svg.findall(".//{*}g"):
+            if group.get("id", "").startswith("service-node-"):
+                xs, ys = zip(*points(group.find("{*}path")))
+                boxes.append((min(xs), max(xs), min(ys), max(ys)))
+        assert boxes
+        with (_PROJECT_DIR / "data" / "healthcare_access_edges.csv").open(encoding="utf-8") as stream:
+            for i, edge in enumerate(csv.DictReader(stream)):
+                paths = svg.findall(f".//{{*}}g[@id='service-edge-{i}']/{{*}}path")
+                assert len(paths) == 2, edge["edge_id"]
+                head = points(paths[1])
+                assert len(head) >= 3
+                for x, y in head:
+                    assert all(x < x0 or x > x1 or y < y0 or y > y1 for x0, x1, y0, y1 in boxes), edge["edge_id"]
+
+    def test_history_legend_covers_displayed_categories(self, pipeline_artifacts, figures_dir: Path) -> None:
+        svg = ET.parse(figures_dir / "historical_timeline.svg")
+        labels = {t.text for t in svg.findall(".//{*}g[@id='matplotlib.axis_2']//{*}text")}
+        legend = {t.text for t in svg.findall(".//{*}g[@id='legend_1']//{*}text")}
+        assert labels and labels <= legend
+
+    def test_readability_scores_fit_both_panels(self, pipeline_artifacts, figures_dir: Path) -> None:
+        from src._figures._style import PALETTE
+
+        svg = ET.parse(figures_dir / "readability_metrics.svg")
+        # Inspect the actual exported bars and grade markers before the SVG clip is applied.
+        ease = svg.findall(".//{*}g[@id='axes_1']//{*}path[@clip-path]")
+        bars = [p for p in ease if f"fill: {PALETTE['cyan'].lower()}" in p.attrib["style"]]
+        grade = svg.find(".//{*}g[@id='axes_2']//{*}g[@clip-path]")
+        assert grade is not None
+        markers = grade.findall("{*}use")
+        assert len(bars) == len(markers) > 0
+
+        def y_bounds(element: ET.Element) -> tuple[float, float]:
+            ref = element.attrib["clip-path"].removeprefix("url(#").removesuffix(")")
+            rect = svg.find(f".//{{*}}clipPath[@id='{ref}']/{{*}}rect")
+            assert rect is not None
+            top = float(rect.attrib["y"])
+            return top, top + float(rect.attrib["height"])
+
+        top, bottom = y_bounds(bars[0])
+        for bar in bars:
+            ys = re.findall(r"[ML]\s+[-\d.]+\s+([-\d.]+)", bar.attrib["d"])
+            assert ys and all(top - 0.001 <= float(y) <= bottom + 0.001 for y in ys)
+        top, bottom = y_bounds(grade)
+        assert all(top < float(marker.attrib["y"]) < bottom for marker in markers)
 
     def test_metric_svg_preserves_part_group_labels(self, pipeline_artifacts, figures_dir: Path) -> None:
         for name in ("section_word_counts.svg", "citation_density.svg", "readability_metrics.svg"):

@@ -298,7 +298,9 @@ def plot_readability_metrics(manuscript_dir: Path, output_dir: Path) -> Path:
     ax1.bar(x, fre, color=PALETTE["cyan"], alpha=0.75, label="Flesch Reading Ease", edgecolor="white", linewidth=0.6)
     ax1.set_ylabel("Reading Ease", fontsize=14, fontweight="bold", color=PALETTE["blue"])
     ax1.tick_params(axis="y", labelcolor=PALETTE["blue"], labelsize=12)
-    ax1.set_ylim(0, 80)
+    # Reading ease can be negative. Keep every section visible, including
+    # outliers beyond the usual display ranges for both measures.
+    ax1.set_ylim(min(0, min(fre, default=0) - 2), max(80, max(fre, default=0) + 2))
     ax1.axhspan(0, 30, color=PALETTE["red"], alpha=0.05, zorder=0)
     ax1.set_xlim(-0.5, len(records) - 0.5)
     ax1.grid(True, axis="y", alpha=0.25)
@@ -308,7 +310,7 @@ def plot_readability_metrics(manuscript_dir: Path, output_dir: Path) -> Path:
     )
     ax2.set_ylabel("Grade Level", fontsize=14, fontweight="bold", color=PALETTE["red"])
     ax2.tick_params(axis="y", labelcolor=PALETTE["red"], labelsize=12)
-    ax2.set_ylim(8, 22)
+    ax2.set_ylim(min(8, min(fkgl, default=10) - 1), max(22, max(fkgl, default=20) + 1))
     ax2.axhspan(12, 20, color=PALETTE["green"], alpha=0.06, zorder=0)
     ax2.grid(True, axis="y", alpha=0.25)
     _set_part_xticks(ax2, records)
@@ -322,9 +324,9 @@ def plot_readability_metrics(manuscript_dir: Path, output_dir: Path) -> Path:
     )
     lines1, lbl1 = ax1.get_legend_handles_labels()
     lines2, lbl2 = ax2.get_legend_handles_labels()
-    ax1.legend(lines1 + lines2, lbl1 + lbl2, loc="upper right", fontsize=11.2)
+    ax1.legend(lines1 + lines2, lbl1 + lbl2, loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=11.2)
 
-    fig.subplots_adjust(left=0.065, right=0.965, bottom=0.155, top=0.92)
+    fig.subplots_adjust(left=0.065, right=0.965, bottom=0.155, top=0.87)
     return save_figure(fig, "readability_metrics", output_dir)
 
 

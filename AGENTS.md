@@ -10,6 +10,12 @@
 | Revision history? | [CHANGELOG.md](CHANGELOG.md) — newest entries first | read newest entries |
 | Primary verification? | [Pinned clean-checkout build](docs/quickstart.md) | Run the source suite and strict pipeline in the pinned project environment. |
 
+## Repository safeguards
+
+Keep secrets out of tracked files. Never force-push, move published tags,
+bypass failing CI checks or hand-edit generated artifacts. Regenerate
+outputs from the maintained source and follow the [contribution guide](CONTRIBUTING.md).
+
 ## Purpose
 
 Historical research exemplar demonstrating a comprehensive, cited history of
