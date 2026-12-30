@@ -59,7 +59,7 @@ def plot_climograph(output_dir: Path, climate_csv: Path | None = None) -> Path:
     ax1.set_xlabel("Month")
     ax1.set_ylabel("Precipitation (inches per month)", color=PALETTE["blue"])
     ax1.tick_params(axis="y", labelcolor=PALETTE["blue"])
-    ax1.set_ylim(0, 16)
+    ax1.set_ylim(0, max(18, 1.25 * df["prcp_in"].max()))
     ax1.set_xticks(x)
     ax1.set_xticklabels(months)
 
@@ -95,7 +95,7 @@ def plot_climograph(output_dir: Path, climate_csv: Path | None = None) -> Path:
     )
     ax3.set_ylabel("Wet days per month", color=PALETTE["gray"])
     ax3.tick_params(axis="y", labelcolor=PALETTE["gray"])
-    ax3.set_ylim(0, 28)
+    ax3.set_ylim(0, max(23, 1.2 * df["wet_days_ge_0_01_in"].max()))
 
     ax1.set_title("Crescent City Climate Normals (1991–2020): Temperature, Precipitation, and Wet Days")
 
@@ -144,7 +144,7 @@ def plot_sea_level_scenarios(output_dir: Path, scenarios_csv: Path | None = None
         if row.value_min_ft != row.value_max_ft:
             label = f"{row.value_min_ft:g}-{row.value_max_ft:g} ft; midpoint {row.value_mid_ft:g}"
         ax.text(
-            row.value_max_ft + 0.16,
+            max(0, row.value_max_ft) + 0.16,
             y,
             label,
             va="center",
@@ -160,7 +160,7 @@ def plot_sea_level_scenarios(output_dir: Path, scenarios_csv: Path | None = None
     ax.invert_yaxis()
     ax.set_xlabel("Relative water-level shift in feet")
     ax.set_title("Crescent City Sea-Level Scenarios: Measured, Projected, and Modeled Shifts")
-    ax.set_xlim(-0.8, 7.35)
+    ax.set_xlim(-0.8, 9.6)
     ax.xaxis.set_major_locator(ticker.MultipleLocator(1.0))
     ax.grid(True, axis="x", alpha=0.28)
     ax.grid(False, axis="y")
@@ -174,7 +174,9 @@ def plot_sea_level_scenarios(output_dir: Path, scenarios_csv: Path | None = None
     ax.legend(
         legend_lines,
         legend_labels,
-        loc="lower right",
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.18),
+        ncol=3,
         title="Evidence class",
         framealpha=0.96,
         fontsize=11.5,

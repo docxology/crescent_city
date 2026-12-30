@@ -53,7 +53,7 @@ def plot_cascadia_paleoseismology(
     events = _load_events(events_csv or _EVENTS_CSV)
     stats = _load_summary_stats(stats_csv or _STATS_CSV)
 
-    fig, ax = plt.subplots(figsize=(16.8, 7.2))
+    fig, ax = plt.subplots(figsize=(16.8, 8.4))
 
     seg_colors = {
         "full": PALETTE["red"],
@@ -67,7 +67,7 @@ def plot_cascadia_paleoseismology(
         ("Southern-segment rupture", seg_y["south"], PALETTE["orange"]),
     ]:
         ax.axhspan(y - 0.04, y + 0.04, color=color, alpha=0.05, zorder=1)
-        ax.text(9450, y, label, fontsize=13, color=color, va="center", ha="right", style="italic")
+        ax.text(9650, y, label, fontsize=13, color=color, va="center", ha="right", style="italic")
 
     # Four-level label staggering to handle dense clusters.
     label_offsets = [0.07, 0.14, 0.21, 0.28]
@@ -85,7 +85,8 @@ def plot_cascadia_paleoseismology(
     ax.annotate(
         "T1 — 26 January 1700\nMw 8.7–9.2 (orphan-tsunami\nrecord; Atwater 2005)",
         xy=(320, 1.0),
-        xytext=(1700, 1.45),
+        xytext=(1040, 1.55),
+        ha="center",
         fontsize=13,
         fontweight="semibold",
         color=PALETTE["red"],
@@ -97,7 +98,7 @@ def plot_cascadia_paleoseismology(
     # Recurrence statistics box: model summaries, not deterministic forecasts.
     ax.text(
         0.985,
-        0.02,
+        0.045,
         stats,
         transform=ax.transAxes,
         ha="right",
@@ -108,8 +109,8 @@ def plot_cascadia_paleoseismology(
     )
 
     ax.set_xlim(-200, 9500)
-    ax.set_ylim(0, 1.85)
-    ax.invert_xaxis()  # past on the right, present on the left
+    ax.set_ylim(-1.35, 2.45)
+    ax.invert_xaxis()  # larger BP ages on the left, present on the right
     ax.set_xlabel("Years before present (BP)")
     ax.set_yticks([])
     ax.set_title("Cascadia Subduction Zone: 10,000-Year Paleoseismic Record")
@@ -118,12 +119,12 @@ def plot_cascadia_paleoseismology(
         Line2D([0], [0], color=PALETTE["red"], linewidth=4, label="Full-margin rupture (Mw >= 8.7)"),
         Line2D([0], [0], color=PALETTE["orange"], linewidth=4, label="Southern-segment rupture (Mw 8.0–8.7)"),
     ]
-    ax.legend(handles=legend_elements, loc="upper right")
+    ax.legend(handles=legend_elements, loc="upper center")
 
     ax.text(
         0.005,
         0.92,
-        "PRESENT →",
+        "← DEEP PAST",
         transform=ax.transAxes,
         fontsize=12,
         fontweight="semibold",
@@ -133,7 +134,7 @@ def plot_cascadia_paleoseismology(
     ax.text(
         0.985,
         0.92,
-        "← DEEP PAST",
+        "PRESENT →",
         transform=ax.transAxes,
         ha="right",
         fontsize=12,

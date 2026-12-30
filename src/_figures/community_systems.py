@@ -122,7 +122,7 @@ def plot_last_chance_grade_profile(output_dir: Path, metrics_csv: Path | None = 
         color="#444444",
     )
 
-    positions = [(0.06, 0.60), (0.37, 0.60), (0.68, 0.60), (0.06, 0.25), (0.37, 0.25), (0.68, 0.25)]
+    positions = [(0.06, 0.60), (0.37, 0.60), (0.68, 0.60), (0.06, 0.19), (0.37, 0.19), (0.68, 0.19)]
     class_colors = {
         "agency_project_description": PALETTE["blue"],
         "official_decision": PALETTE["green"],
@@ -172,7 +172,7 @@ def plot_last_chance_grade_profile(output_dir: Path, metrics_csv: Path | None = 
     )
     ax.text(
         0.5,
-        0.50,
+        0.51,
         "maintenance burden -> preferred alternative -> cost and schedule exposure",
         ha="center",
         fontsize=12.2,
@@ -324,7 +324,7 @@ def plot_rural_health_access_network(
 
     label_positions = {
         "primary_to_hospital": (0.31, 0.66, "primary referral"),
-        "air_to_specialty": (0.78, 0.68, "regional specialty care"),
+        "air_to_specialty": (0.84, 0.675, "regional specialty care"),
         "tribal_to_services": (0.52, 0.43, "benefits coordination"),
         "hhsa_to_support": (0.70, 0.38, "safety-net support"),
         "transport_constraint": (0.49, 0.60, "travel constraint"),

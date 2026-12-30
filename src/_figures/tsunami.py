@@ -53,21 +53,21 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
         (0, -34),
     ]
     label_overrides = {
-        "1700_Cascadia": (-44, 42),
-        "1812_Regional": (24, -56),
+        "1700_Cascadia": (40, 42),
+        "1812_Regional": (24, -45),
         "1854_Regional": (0, 52),
-        "1906_SanFrancisco": (-36, -62),
-        "1923_Kamchatka": (-58, 30),
-        "1946_Aleutian": (-76, -18),
-        "1952_Kamchatka": (-44, 62),
-        "1957_Aleutian": (64, -42),
-        "1960_Chile": (66, 40),
-        "1964_Alaska": (-56, -66),
-        "2006_Kuril": (54, 58),
-        "2009_Samoa": (24, -44),
-        "2010_Chile": (-52, 52),
-        "2011_Tohoku": (62, -48),
-        "2022_Tonga": (42, 50),
+        "1906_SanFrancisco": (-80, 24),
+        "1923_Kamchatka": (-74, 76),
+        "1946_Aleutian": (-80, 50),
+        "1952_Kamchatka": (-72, 10),
+        "1957_Aleutian": (-60, -30),
+        "1960_Chile": (-18, 90),
+        "1964_Alaska": (-60, 46),
+        "2006_Kuril": (-65, 132),
+        "2009_Samoa": (-82, -3),
+        "2010_Chile": (-72, 55),
+        "2011_Tohoku": (26, 128),
+        "2022_Tonga": (5, 95),
     }
     for idx, row in df.iterrows():
         cat = row["category"]
@@ -282,10 +282,11 @@ def plot_tsunami_inundation_diagram(output_dir: Path, waves_csv: Path | None = N
             zorder=3,
         )
     )
-    ax.text(
-        82,
-        5.2,
+    ax.annotate(
         "Breakwater\n(38-metric-ton dolos units,\ninstalled 1980s)",
+        xy=(82, 4),
+        xytext=(63, 5.2),
+        arrowprops=dict(arrowstyle="->", color=PALETTE["dark"]),
         fontsize=12,
         ha="center",
         color=PALETTE["dark"],
@@ -296,8 +297,8 @@ def plot_tsunami_inundation_diagram(output_dir: Path, waves_csv: Path | None = N
             Rectangle((x0, 7), w, h, facecolor=PALETTE["brown"], edgecolor=PALETTE["dark"], linewidth=1.0, zorder=4)
         )
     ax.text(
-        101,
-        13,
+        96,
+        16,
         "Front Street commercial district\n(destroyed 1964)",
         fontsize=12,
         ha="center",

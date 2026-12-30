@@ -91,6 +91,7 @@ def plot_redwood_decline_chart(
             fontweight="bold",
             color=PALETTE["dark"],
             ha="center",
+            va="top" if float(milestone["label_y"]) < y_at else "bottom",
             bbox=dict(facecolor="white", edgecolor=PALETTE["green"], boxstyle="round,pad=0.3", alpha=0.95),
             arrowprops=dict(arrowstyle="->", color=PALETTE["green"], lw=1.5),
             zorder=5,
@@ -125,7 +126,7 @@ def plot_redwood_decline_chart(
     ax.annotate(
         "~2.2 million acres\noriginal coast-redwood extent\n(pre-American settlement)",
         xy=(int(years[0]), int(acres[0])),
-        xytext=(1859, 1_500_000),
+        xytext=(1857, 1_130_000),
         fontsize=12.2,
         fontweight="bold",
         color=PALETTE["redwood"],

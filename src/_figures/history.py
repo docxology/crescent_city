@@ -103,7 +103,7 @@ def plot_historical_timeline(output_dir: Path, json_path: Path | None = None) ->
     ax.set_yticks(range(len(categories)))
     ax.set_yticklabels(categories, fontsize=12.5, fontweight="bold")
     ax.set_xlabel("Year", fontsize=16, fontweight="bold")
-    ax.set_title("Crescent City Historical Timeline — Events by Category", fontsize=20, fontweight="bold")
+    ax.set_title("Crescent City Historical Timeline — Events by Category", fontsize=20, fontweight="bold", pad=28)
     ax.xaxis.set_major_locator(ticker.MultipleLocator(25))
     ax.xaxis.set_major_formatter(ticker.FormatStrFormatter("%d"))
     ax.set_xlim(1800, 2030)
@@ -114,19 +114,18 @@ def plot_historical_timeline(output_dir: Path, json_path: Path | None = None) ->
         Line2D(
             [0],
             [0],
-            marker="o",
+            marker="X" if c == "Disaster" else "o",
             color="w",
-            markerfacecolor=cat_colors.get(c, PALETTE.get("gray", "#777777")),
+            markerfacecolor=cat_colors.get(c, PALETTE["dark"]),
             markersize=12,
             label=c,
         )
         for c in categories
-        if c in cat_colors
     ]
     ax.legend(
         handles=legend_elements,
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.085),
+        bbox_to_anchor=(0.5, -0.14),
         ncol=6,
         fontsize=10.8,
         framealpha=0.95,
@@ -143,5 +142,5 @@ def plot_historical_timeline(output_dir: Path, json_path: Path | None = None) ->
         fontsize=10.6,
     )
 
-    fig.subplots_adjust(left=0.125, right=0.985, bottom=0.255, top=0.89)
+    fig.subplots_adjust(left=0.125, right=0.985, bottom=0.29, top=0.89)
     return save_figure(fig, "historical_timeline", output_dir)

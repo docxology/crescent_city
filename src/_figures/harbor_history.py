@@ -34,17 +34,17 @@ _CAT_Y = {c[0]: i for i, c in enumerate(_CATEGORIES)}
 
 _LABEL_OFFSETS = {
     1856: (0, 20),
-    1903: (0, -30),
+    1903: (0, -38),
     1911: (-10, 24),
-    1931: (0, -30),
-    1964: (-24, 32),
-    1965: (36, -34),
+    1931: (0, -38),
+    1964: (-75, 17),
+    1965: (-78, 23),
     1974: (0, 24),
-    1980: (0, -34),
-    2011: (-20, 34),
-    2014: (36, -34),
-    2022: (-14, 24),
-    2024: (28, -34),
+    1980: (30, -37),
+    2011: (-32, -39),
+    2014: (-20, 24),
+    2022: (10, 18),
+    2024: (-7, -38),
 }
 
 
@@ -108,7 +108,7 @@ def plot_harbor_timeline(output_dir: Path, events_csv: Path | None = None, **_: 
     ax.set_yticklabels([c[1] for c in _CATEGORIES], fontsize=13, fontweight="bold")
     ax.set_xlabel("Year", fontsize=15, fontweight="bold")
     ax.set_xlim(1850, 2030)
-    ax.set_ylim(-0.7, len(_CATEGORIES) + 0.1)
+    ax.set_ylim(-1.0, len(_CATEGORIES) + 0.1)
     ax.set_title("Crescent City Harbor: Engineering and Disaster Timeline (1856-2024)", fontsize=19, fontweight="bold")
     ax.grid(True, axis="x", alpha=0.3)
 
