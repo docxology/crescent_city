@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 
 
@@ -123,5 +124,66 @@ def test_root_citation_cff_matches_generated_metadata(tmp_path: Path, project_ro
     expected = yaml.safe_load(generated.read_text(encoding="utf-8"))
 
     assert checked_in == expected
-    for field in ("title", "version", "date-released", "doi", "keywords"):
+    assert generated.read_bytes() == (project_root / "CITATION.cff").read_bytes()
+    for field in ("title", "version", "keywords", "authors", "repository-code"):
         assert checked_in.get(field)
+
+
+def test_publication_year_does_not_invent_a_release_day(tmp_path: Path) -> None:
+    from src.publishing import write_publishing_artifacts
+
+    cfg = _sample_config()
+    artifacts = write_publishing_artifacts(cfg, tmp_path)
+    cff = yaml.safe_load(artifacts.citation_cff.read_text())
+    metadata = json.loads(artifacts.zenodo_metadata.read_text())["metadata"]
+    assert "date-released" not in cff
+    assert "publication_date" not in metadata
+    assert cff["doi"] == metadata["doi"] == cfg["publication"]["doi"]
+    assert "year = {2025}" in artifacts.bibtex.read_text()
+
+
+def test_explicit_release_metadata_round_trip(tmp_path: Path) -> None:
+    from src.publishing import write_publishing_artifacts
+
+    cfg = _sample_config()
+    cfg["publication"].update(release_status="released", date_released="2025-09-17")
+    artifacts = write_publishing_artifacts(cfg, tmp_path)
+    cff = yaml.safe_load(artifacts.citation_cff.read_text())
+    metadata = json.loads(artifacts.zenodo_metadata.read_text())["metadata"]
+    assert cff["date-released"] == metadata["publication_date"] == "2025-09-17"
+    assert cff["doi"] == metadata["doi"] == cfg["publication"]["doi"]
+    assert cff["doi"] in artifacts.bibtex.read_text()
+
+
+@pytest.mark.parametrize("field", ["doi", "date_released"])
+def test_draft_rejects_release_fields(field: str, tmp_path: Path) -> None:
+    from src.publishing import write_publishing_artifacts
+
+    cfg = _sample_config()
+    if field == "date_released":
+        del cfg["publication"]["doi"]
+        cfg["publication"]["date_released"] = "2025-09-17"
+    cfg["publication"]["release_status"] = "unreleased"
+    with pytest.raises(ValueError, match="unreleased"):
+        write_publishing_artifacts(cfg, tmp_path)
+    assert not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("missing", ["doi", "date_released"])
+def test_explicit_release_requires_doi_and_date(missing: str, tmp_path: Path) -> None:
+    from src.publishing import write_publishing_artifacts
+
+    cfg = _sample_config()
+    cfg["publication"].update(release_status="released", date_released="2025-09-17")
+    del cfg["publication"][missing]
+    with pytest.raises(ValueError, match="requires"):
+        write_publishing_artifacts(cfg, tmp_path)
+
+
+def test_release_cannot_inherit_archived_doi(tmp_path: Path) -> None:
+    from src.publishing import write_publishing_artifacts
+
+    cfg = _sample_config()
+    cfg["publication"]["archived_manuscript"] = {"version": "0.9.0", "doi": cfg["publication"]["doi"]}
+    with pytest.raises(ValueError, match="archived"):
+        write_publishing_artifacts(cfg, tmp_path)

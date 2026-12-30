@@ -3,7 +3,8 @@
 paper:
   title: "Crescent City in Living Waves"
   subtitle: "Space, Time, People, and Minds on the Southern Cascadian Coast"
-  version: "1.0.0"
+  version: "2026.12.29"
+  date: "2026-12-29"
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -13,7 +14,10 @@ authors:
     corresponding: true
 
 publication:
-  doi: "10.5281/zenodo.20286171"
+  release_status: unreleased
+  archived_manuscript:
+    version: "1.0.0"
+    doi: "10.5281/zenodo.20286171"
   year: "2026"
   repository_url: "https://github.com/docxology/crescent_city"
 

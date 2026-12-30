@@ -8,6 +8,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/);
 the manuscript itself is versioned by the `paper.version` field in
 `docs/manuscript/config.yaml`.
 
+## [Unreleased]
+
+## [2026.12.29] (planned)
+
+- Use calendar versions for new development. Keep the DOI of the
+  [archived edition](docs/releases/v1.0.0.md) separate from draft metadata.
+- Fail strict builds on invalid publication metadata and isolate stale files.
+- Document the pipeline commands, Python interfaces and generated outputs
+  in the [API index](docs/api/index.md).
+
 ## [Unreleased] — 2026-10-25
 
 ### Fixed

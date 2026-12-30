@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from tempfile import mkdtemp
 from pathlib import Path
 
 # ── Add project + repo roots to path ────────────────────────────────────
@@ -212,6 +213,24 @@ def run_figures_only(
     return 0
 
 
+_PUBLICATION_FILES = ("CITATION.cff", "zenodo_metadata.json", "self_citation.bib")
+
+
+def _preserve_stale_metadata(output_dir: Path) -> Path | None:
+    """Move prior or partial publication outputs aside without following links."""
+    if output_dir.is_symlink():
+        raise ValueError("Refusing to move metadata in a linked output directory")
+    stale = None
+    for name in _PUBLICATION_FILES:
+        path = output_dir / name
+        if path.is_symlink() or not path.is_file():
+            continue
+        if stale is None:
+            stale = Path(mkdtemp(prefix=".stale-publication-", dir=output_dir))
+        path.rename(stale / name)
+    return stale
+
+
 def run_pipeline(
     strict: bool = False,
     config_path: Path | str | None = None,
@@ -229,6 +248,9 @@ def run_pipeline(
         cfg = _load_config(cfg_path)
     except FileNotFoundError as exc:
         print(f"❌  {exc}")
+        return 1
+    if output_dir.is_symlink():
+        print("Refusing to write into a linked output directory.")
         return 1
     output_dir.mkdir(parents=True, exist_ok=True)
     manuscript_dir = _resolve_project_path(project_dir, cfg.manuscript_dir)
@@ -348,8 +370,6 @@ def run_pipeline(
         "figures_error": figures_error,
         "checks": {c.name: c.passed for c in checks},
     }
-    report_path.write_text(json.dumps(output_data, indent=2) + "\n")
-    print(f"   📝  Report written to {_display_path(report_path, project_dir)}")
     print(f"   📝  Manuscript prose snapshot written to {_display_path(manuscript_snapshot, project_dir)}")
 
     # ── 5. Write review markdown ─────────────────────────────────────
@@ -369,9 +389,9 @@ def run_pipeline(
     # ── 6. Publishing artifacts ──────────────────────────────────────
     # CITATION.cff + zenodo_metadata.json + self_citation.bib, derived
     # purely from docs/manuscript/config.yaml so the publication metadata
-    # cannot drift from the manuscript header. Best-effort: a malformed
-    # config.yaml is reported but does not fail the build.
+    # cannot drift from the manuscript header.
     print()
+    publishing_error = None
     try:
         import yaml
 
@@ -379,11 +399,24 @@ def run_pipeline(
 
         with cfg_path.open(encoding="utf-8") as f:
             raw_cfg = yaml.safe_load(f) or {}
+        if any((output_dir / name).is_symlink() for name in _PUBLICATION_FILES):
+            raise ValueError("Refusing to overwrite linked publication metadata")
         artifacts = write_publishing_artifacts(raw_cfg, output_dir)
         for p in (artifacts.citation_cff, artifacts.zenodo_metadata, artifacts.bibtex):
             print(f"   📄  Publishing artifact: {_display_path(p, project_dir)}")
-    except Exception as exc:  # noqa: BLE001 — informational only
-        print(f"   ⚠️   Publishing artifacts skipped: {type(exc).__name__}: {exc}")
+    except Exception as exc:  # noqa: BLE001 — preserve diagnostics and fail strict builds
+        publishing_error = f"{type(exc).__name__}: {exc}"
+        print(f"   Publishing failed: {publishing_error}")
+        try:
+            stale = _preserve_stale_metadata(output_dir)
+            if stale:
+                print(f"   Stale metadata retained in {_display_path(stale, project_dir)}")
+        except (OSError, ValueError) as error:
+            print(f"   Cannot isolate stale metadata: {error}")
+
+    output_data.update(publishing_ok=publishing_error is None, publishing_error=publishing_error)
+    report_path.write_text(json.dumps(output_data, indent=2) + "\n")
+    print(f"   📝  Report written to {_display_path(report_path, project_dir)}")
 
     print()
     print("-" * 60)
@@ -395,7 +428,7 @@ def run_pipeline(
     print(f"Figures generated:  {len(pngs)}" + ("" if figures_ok else "  (FAILED)"))
     print("-" * 60)
 
-    success = (checks_passed == checks_total) and figures_ok
+    success = (checks_passed == checks_total) and figures_ok and publishing_error is None
     if not success and not strict:
         print("⚠️  Some checks failed. Run with --strict to exit non-zero.")
     return 0 if (success or not strict) else 1

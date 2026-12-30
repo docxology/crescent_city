@@ -24,28 +24,13 @@ records can change after tests pass.
 
 ## Version Source
 
-The current manuscript version is:
-
-```yaml
-paper:
-  version: "1.0.0"
-```
-
-from `../docs/manuscript/config.yaml`. That value drives generated publishing
-metadata. Change it only when preparing a release, correction, or
-substantive public revision.
-
-Use this version pattern:
-
-| Change | Version action |
-|---|---|
-| Typo, formatting, or link-only correction before public deposit | Keep the same version. |
-| Public correction that changes an already shared artifact | Increment patch version. |
-| New sources, revised claims, new figures, or changed argument | Increment minor version. |
-| Structural manuscript change or incompatible data/figure contract | Increment major version. |
-
-If a repository tag is used, match it to the project version, for
-example `crescent-city-v1.0.0`.
+The [manuscript configuration](manuscript/config.yaml) labels each current
+build with `paper.version`. Development uses [calendar versions](guides/versioning-and-releases.md).
+Use the calendar date of the new version, with a numeric revision for
+multiple changes on one date. The [v1.0.0 archive](releases/v1.0.0.md)
+retains its original version. Record substantive changes and corrections
+in the changelog. A draft version or a successful render grants no
+publication authority.
 
 ## Release Artifact Set
 
@@ -70,12 +55,17 @@ the checked-in manuscript, data, code, tests, and documentation.
 
 ## DOI And Zenodo Flow
 
-The assigned archival DOI is `10.5281/zenodo.20286171`, and
-`../docs/manuscript/config.yaml` is the source of truth for both the DOI and
-the public repository URL, `https://github.com/docxology/crescent_city`.
-For each release:
+The DOI [10.5281/zenodo.20286171](https://doi.org/10.5281/zenodo.20286171)
+identifies v1.0.0 in `publication.archived_manuscript`. Keep that identity
+separate from the active metadata. The pipeline writes draft previews
+without release identifiers or a publication date.
 
-1. Confirm `publication.doi` and `publication.repository_url`.
+For an authorized new edition, preserve the old release record and use these steps.
+
+1. Set `publication.release_status` to `released`. Confirm the new edition's
+   own `publication.doi`, verified ISO `publication.date_released`,
+   `publication.year` and `publication.repository_url`. A year alone
+   cannot establish a release day.
 2. Rerun the strict project pipeline so CFF, Zenodo metadata, and
    self-citation outputs are regenerated.
 3. Render and validate the PDF so the title-page DOI path is current.

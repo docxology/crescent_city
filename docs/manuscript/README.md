@@ -6,9 +6,8 @@ City history project.
 ## Publication metadata
 
 Authoritative title, subtitle, DOI, and licenses live in [`config.yaml`](config.yaml).
-Current scholarly artifact:
-[Crescent City history Zenodo DOI](https://doi.org/10.5281/zenodo.20286171)
-(`publication.doi`). Manuscript text is CC-BY-4.0; project code is Apache-2.0 ([license](../../LICENSE)); data
+The [archived edition](https://doi.org/10.5281/zenodo.20286171) is identified by
+`publication.archived_manuscript`. The current draft has no release DOI. Manuscript text is CC-BY-4.0; project code is Apache-2.0 ([license](../../LICENSE)); data
 licensing is described under `metadata.data_license` in `config.yaml`.
 
 ## Structure and roster

@@ -8,8 +8,9 @@ PDF, HTML, review report, and manuscript metrics.
 ## Publication and policy (`config.yaml`)
 
 - Title, subtitle, authors, DOI: see [`config.yaml`](config.yaml) (`paper`,
-  `authors`, `publication`). Scholarly DOI is currently
-  `10.5281/zenodo.20286171`.
+  `authors`, `publication`). The DOI `10.5281/zenodo.20286171` identifies only
+  the [archived v1.0.0 manuscript](../releases/v1.0.0.md). Keep it under
+  `publication.archived_manuscript` and leave the draft without a release DOI.
 - Prose gates: `prose.target_grade_level_*`, `long_sentence_threshold`,
   `citation_density_min_per_1000`, `require_h1_per_section` (false for this
   book), `forbid_skipped_levels`.

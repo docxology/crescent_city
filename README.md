@@ -31,7 +31,9 @@ Built on the
 
 The public source is available at
 [`docxology/crescent_city`](https://github.com/docxology/crescent_city).
-The archived edition is available at [Zenodo](https://doi.org/10.5281/zenodo.20286171).
+The development version is `2026.12.29`. Cite the [archived v1.0.0 edition](https://doi.org/10.5281/zenodo.20286171)
+for the published manuscript. The [API index](docs/api/index.md) documents
+the command options and Python entry points.
 
 ## Orientation (for a cold-starting agent or reader)
 
