@@ -137,12 +137,14 @@ def plot_sea_level_scenarios(output_dir: Path, scenarios_csv: Path | None = None
     for y, row in zip(y_positions, df.itertuples(index=False)):
         color = class_colors.get(row.evidence_class, PALETTE["dark"])
         ax.plot([row.value_min_ft, row.value_max_ft], [y, y], color=color, linewidth=7, solid_capstyle="round")
-        ax.scatter(row.value_mid_ft, y, s=150, color="white", edgecolor=color, linewidth=2.2, zorder=4)
-        if row.value_min_ft == row.value_max_ft:
-            ax.scatter(row.value_mid_ft, y, s=230, color=color, edgecolor="black", linewidth=0.8, zorder=5)
+        size = 230 if row.value_min_ft == row.value_max_ft else 150
+        ax.scatter(row.value_mid_ft, y, s=size, color=color, edgecolor="black", linewidth=0.8, zorder=5)
         label = f"{row.value_mid_ft:g} ft"
         if row.value_min_ft != row.value_max_ft:
-            label = f"{row.value_min_ft:g}-{row.value_max_ft:g} ft; midpoint {row.value_mid_ft:g}"
+            # The station projection supplies a median for an asymmetric interval.
+            is_median = getattr(row, "scenario_id", None) == "opc_crescent_city_2100_median"
+            statistic = "median" if is_median else "central estimate"
+            label = f"{row.value_min_ft:g}-{row.value_max_ft:g} ft, {statistic} {row.value_mid_ft:g} ft"
         ax.text(
             max(0, row.value_max_ft) + 0.16,
             y,
@@ -160,7 +162,7 @@ def plot_sea_level_scenarios(output_dir: Path, scenarios_csv: Path | None = None
     ax.invert_yaxis()
     ax.set_xlabel("Relative water-level shift in feet")
     ax.set_title("Crescent City Sea-Level Scenarios: Measured, Projected, and Modeled Shifts")
-    ax.set_xlim(-0.8, 9.6)
+    ax.set_xlim(-0.8, 11.2)
     ax.xaxis.set_major_locator(ticker.MultipleLocator(1.0))
     ax.grid(True, axis="x", alpha=0.28)
     ax.grid(False, axis="y")

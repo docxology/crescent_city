@@ -38,12 +38,13 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
     df = df.dropna(subset=["date_clean"]).sort_values("date_clean").reset_index(drop=True)
 
     fig, ax = plt.subplots(figsize=(17.5, 8.9))
-    colors_map = {
-        "Disaster": PALETTE["red"],
-        "Geological": PALETTE["orange"],
-        "Exploration": PALETTE["blue"],
-        "Conflict": PALETTE["brown"],
-    }
+    # The broad Disaster category includes 1700, whose local losses are unknown.
+    # Keep unknowns missing. A positive recorded loss selects the impact marker.
+    loss = pd.to_numeric(df.get("damage_2024usd", pd.Series(index=df.index, dtype=float)), errors="coerce")
+    deaths = pd.to_numeric(df.get("deaths", pd.Series(index=df.index, dtype=float)), errors="coerce")
+    documented = loss.gt(0) | deaths.gt(0)
+    notes = df.get("notes", pd.Series(index=df.index, dtype=str)).astype("string")
+    historical = notes.str.contains("reconstructed|eyewitness|anecdotal", case=False, na=False)
     label_plan = [
         (-26, 42),
         (26, -52),
@@ -70,10 +71,11 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
         "2022_Tonga": (5, 95),
     }
     for idx, row in df.iterrows():
-        cat = row["category"]
-        color = colors_map.get(cat, PALETTE["gray"])
-        marker = "v" if cat == "Disaster" else "o"
-        size = 180 if cat == "Disaster" else 90
+        impact = documented.at[idx]
+        historic = historical.at[idx] or row["category"] == "Exploration"
+        color = PALETTE["red"] if impact else PALETTE["blue"] if historic else PALETTE["orange"]
+        marker = "v" if impact else "o"
+        size = 180 if impact else 90
         ax.scatter(
             row["date_clean"],
             row["wave_height_ft"],
@@ -83,6 +85,7 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
             zorder=3,
             edgecolors="black",
             linewidth=0.7,
+            gid=f"tsunami-event-{idx}",
         )
         offset_x, offset_y = label_overrides.get(str(row["tsunami"]).strip(), label_plan[idx % len(label_plan)])
         ax.annotate(
@@ -116,7 +119,7 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
             markerfacecolor=PALETTE["red"],
             markersize=12,
             markeredgecolor="black",
-            label="Disaster (fatal / damage)",
+            label="Documented damage or deaths",
         ),
         Line2D(
             [0],
@@ -126,7 +129,7 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
             markerfacecolor=PALETTE["orange"],
             markersize=10,
             markeredgecolor="black",
-            label="Geological / proxy",
+            label="Other records",
         ),
         Line2D(
             [0],
@@ -136,7 +139,7 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
             markerfacecolor=PALETTE["blue"],
             markersize=10,
             markeredgecolor="black",
-            label="Historic report",
+            label="Reconstruction or historic account",
         ),
     ]
     ax.legend(
@@ -147,9 +150,11 @@ def plot_tsunami_timeline(output_dir: Path, csv: Path | None = None) -> Path:
         framealpha=0.95,
         fontsize=11.5,
     )
+    unknown_1700 = df["tsunami"].eq("1700_Cascadia") & loss.isna() & deaths.isna()
+    caveat = "1700 height reconstructed. Local damage and deaths unknown. " if unknown_1700.any() else ""
     add_wrapped_footer(
         fig,
-        "Sources: NOAA NCEI Hazard Runup DB; Atwater (2005) on 1700 orphan tsunami; "
+        caveat + "Sources: NOAA NCEI Hazard Runup DB; Atwater (2005) on 1700 orphan tsunami; "
         "Goldfinger (2012) paleoseismic correlation; Lipton (1965).",
         y=0.024,
         width=124,

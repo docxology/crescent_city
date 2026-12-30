@@ -325,41 +325,14 @@ def plot_rural_health_access_network(
     label_positions = {
         "primary_to_hospital": (0.31, 0.66, "primary referral"),
         "air_to_specialty": (0.84, 0.675, "regional specialty care"),
-        "tribal_to_services": (0.52, 0.43, "benefits coordination"),
+        "tribal_to_services": (0.52, 0.468, "benefits coordination"),
         "hhsa_to_support": (0.70, 0.38, "safety-net support"),
-        "transport_constraint": (0.49, 0.60, "travel constraint"),
+        "transport_constraint": (0.715, 0.437, "travel constraint"),
     }
 
-    for edge in edges.itertuples(index=False):
-        src = node_map[edge.source]
-        tgt = node_map[edge.target]
-        arrow = FancyArrowPatch(
-            (src.x, src.y),
-            (tgt.x, tgt.y),
-            arrowstyle="-|>",
-            mutation_scale=18,
-            linewidth=1.5,
-            color=PALETTE["dark"],
-            alpha=0.48,
-            connectionstyle="arc3,rad=0.08",
-            zorder=1,
-        )
-        ax.add_patch(arrow)
-        if edge.edge_id in label_positions:
-            lx, ly, label = label_positions[edge.edge_id]
-            ax.text(
-                lx,
-                ly,
-                _wrap(label, 16),
-                ha="center",
-                va="center",
-                fontsize=7.6,
-                color="#555555",
-                zorder=2,
-                bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, boxstyle="round,pad=0.10"),
-            )
-
-    for node in nodes.itertuples(index=False):
+    # Clip the arrows to the drawn boxes, so their heads remain visible.
+    boxes = {}
+    for i, node in enumerate(nodes.itertuples(index=False)):
         color = type_colors.get(node.node_type, PALETTE["gray"])
         patch = FancyBboxPatch(
             (node.x - 0.075, node.y - 0.044),
@@ -371,6 +344,8 @@ def plot_rural_health_access_network(
             linewidth=2.2,
             zorder=4,
         )
+        patch.set_gid(f"service-node-{i}")
+        boxes[node.node_id] = patch
         ax.add_patch(patch)
         ax.text(
             node.x,
@@ -392,6 +367,40 @@ def plot_rural_health_access_network(
             color=color,
             zorder=5,
         )
+
+    for i, edge in enumerate(edges.itertuples(index=False)):
+        src = node_map[edge.source]
+        tgt = node_map[edge.target]
+        arrow = FancyArrowPatch(
+            (src.x, src.y),
+            (tgt.x, tgt.y),
+            patchA=boxes[edge.source],
+            patchB=boxes[edge.target],
+            shrinkA=3,
+            shrinkB=5,
+            arrowstyle="-|>",
+            mutation_scale=18,
+            linewidth=1.5,
+            color=PALETTE["dark"],
+            alpha=0.75,
+            connectionstyle="arc3,rad=0.165" if edge.edge_id == "transport_constraint" else "arc3,rad=0.08",
+            zorder=1,
+        )
+        arrow.set_gid(f"service-edge-{i}")
+        ax.add_patch(arrow)
+        if edge.edge_id in label_positions:
+            lx, ly, label = label_positions[edge.edge_id]
+            ax.text(
+                lx,
+                ly,
+                _wrap(label, 16),
+                ha="center",
+                va="center",
+                fontsize=7.6,
+                color="#555555",
+                zorder=2,
+                bbox=dict(facecolor="white", edgecolor="none", alpha=0.84, boxstyle="round,pad=0.10"),
+            )
 
     ax.text(
         0.5,

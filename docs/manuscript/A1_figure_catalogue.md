@@ -305,13 +305,12 @@ timeline therefore compares evidence classes as well as events.
 > *Evidence class*: mixed tsunami chronology.
 > *Source freshness*: low_change; refresh if NOAA, USGS, or literature
 > records revise event details. *Reader risk*: medium.
-> *Long description*: A dated event timeline separates disaster records
-> and geological proxies and historical reports so tsunami events are
-> visible without making all evidence classes equivalent.
-> *Encoding*: red downward triangles for disasters; orange/blue circles
-> for geological proxies and exploration records; annotations use
-> deterministic label lanes and the legend/source note sit outside the
-> data area.
+> *Long description*: Red triangles mark events with documented
+> local damage or fatalities. Blue circles identify reconstructions
+> or historical accounts. Orange circles mark the remaining records.
+> *Encoding*: The 1700 height is reconstructed. Local damage and
+> deaths are unknown. Labels use deterministic lanes. The legend and
+> source note sit outside the plotting area.
 > *Interpretive claim*: the 1964 event remains the largest measured
 > Crescent City run-up; the 2011 event is lower in height but
 > operationally important because harbor currents damaged the working
@@ -558,12 +557,13 @@ locations or coordinates.
 > planning evidence.
 > *Source freshness*: periodic; refresh when NOAA, OPC, or hazard
 > guidance changes. *Reader risk*: high.
-> *Long description*: Observed trends and projection bands and a
-> separate Cascadia subsidence marker share one vertical scale while
-> preserving measured, projected, and modeled evidence classes.
-> *Encoding*: observed tide-gauge trend, planning-scenario bands, and a
-> separate coseismic-subsidence risk marker share a common vertical scale
-> while preserving the evidence class for each row.
+> *Long description*: Water-level shifts share a horizontal scale in
+> feet. Solid points show a measured trend or a central estimate
+> within a projection or modeled range.
+> *Encoding*: The tide-gauge trend is expressed in feet per century.
+> The intermediate scenario for 2100 shows a median of 1.38 ft
+> within the 0.36–2.89 ft range. Each row retains its own evidence
+> class.
 > *Interpretive claim*: Crescent City's planning problem combines slow,
 > measured relative sea-level change, statewide projection ranges, and a
 > low-frequency Cascadia subsidence hazard that cannot be read from the

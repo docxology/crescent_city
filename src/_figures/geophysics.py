@@ -67,7 +67,7 @@ def plot_cascadia_paleoseismology(
         ("Southern-segment rupture", seg_y["south"], PALETTE["orange"]),
     ]:
         ax.axhspan(y - 0.04, y + 0.04, color=color, alpha=0.05, zorder=1)
-        ax.text(9650, y, label, fontsize=13, color=color, va="center", ha="right", style="italic")
+        ax.text(-180, y, label, fontsize=13, color=color, va="center", ha="right", style="italic")
 
     # Four-level label staggering to handle dense clusters.
     label_offsets = [0.07, 0.14, 0.21, 0.28]
@@ -85,7 +85,7 @@ def plot_cascadia_paleoseismology(
     ax.annotate(
         "T1 — 26 January 1700\nMw 8.7–9.2 (orphan-tsunami\nrecord; Atwater 2005)",
         xy=(320, 1.0),
-        xytext=(1040, 1.55),
+        xytext=(1310, 1.55),
         ha="center",
         fontsize=13,
         fontweight="semibold",
@@ -108,9 +108,9 @@ def plot_cascadia_paleoseismology(
         bbox=dict(facecolor="white", edgecolor=PALETTE["dark"], boxstyle="round,pad=0.45", alpha=0.95),
     )
 
-    ax.set_xlim(-200, 9500)
+    # Match the manuscript caption. Age increases from the present at left to 10,000 BP at right.
+    ax.set_xlim(0, 10_000)
     ax.set_ylim(-1.35, 2.45)
-    ax.invert_xaxis()  # larger BP ages on the left, present on the right
     ax.set_xlabel("Years before present (BP)")
     ax.set_yticks([])
     ax.set_title("Cascadia Subduction Zone: 10,000-Year Paleoseismic Record")
@@ -124,7 +124,7 @@ def plot_cascadia_paleoseismology(
     ax.text(
         0.005,
         0.92,
-        "← DEEP PAST",
+        "← PRESENT",
         transform=ax.transAxes,
         fontsize=12,
         fontweight="semibold",
@@ -134,7 +134,7 @@ def plot_cascadia_paleoseismology(
     ax.text(
         0.985,
         0.92,
-        "PRESENT →",
+        "DEEP PAST →",
         transform=ax.transAxes,
         ha="right",
         fontsize=12,

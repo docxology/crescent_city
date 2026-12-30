@@ -392,7 +392,75 @@ class TestSupportingModulesUnderCoverage:
     def test_cascadia_time_labels_follow_event_ages(self, pipeline_artifacts, figures_dir: Path) -> None:
         svg = ET.parse(figures_dir / "cascadia_paleoseismology.svg")
         x = {t.text: float(t.attrib["x"]) for t in svg.iter("{http://www.w3.org/2000/svg}text") if "x" in t.attrib}
-        assert x["← DEEP PAST"] < x["T19"] < x["T1"] < x["PRESENT →"]
+        # The caption specifies the present at left and 10,000 BP at right.
+        assert x["0"] < x["← PRESENT"] < x["T1"] < x["T19"] < x["DEEP PAST →"] < x["10000"]
+
+    def test_sea_level_central_values_are_filled(self, pipeline_artifacts, figures_dir: Path) -> None:
+        from src._figures._style import PALETTE
+
+        svg = ET.parse(figures_dir / "sea_level_scenarios.svg")
+        labels = " ".join(svg.getroot().itertext())
+        assert "0.36-2.89 ft, median 1.38 ft" in labels
+        assert "midpoint" not in labels
+        markers = svg.findall(".//{*}g[@clip-path]/{*}use")
+        assert len(markers) == 5
+        for marker, color in zip(markers, ("blue", "cyan", "green", "orange", "red"), strict=True):
+            assert f"fill: {PALETTE[color].lower()}" in marker.attrib["style"]
+
+    def test_hazard_descriptions_match_catalog(self, manuscript_dir: Path) -> None:
+        import csv
+
+        with (_PROJECT_DIR / "data" / "figure_provenance.csv").open(encoding="utf-8", newline="") as stream:
+            descriptions = {row["figure_name"]: row["long_description"] for row in csv.DictReader(stream)}
+        catalog = (manuscript_dir / "A1_figure_catalogue.md").read_text(encoding="utf-8")
+        for name in ("sea_level_scenarios", "tsunami_timeline"):
+            block = catalog.split(f"Figure entry — `{name}.png`", 1)[1]
+            text = block.split("*Long description*:", 1)[1].split("*Encoding*:", 1)[0]
+            assert " ".join(text.replace(">", "").split()) == descriptions[name]
+        assert "horizontal scale" in descriptions["sea_level_scenarios"]
+        assert "documented local damage or fatalities" in descriptions["tsunami_timeline"]
+        caption = (manuscript_dir / "05_sea_level_rise.md").read_text(encoding="utf-8")
+        assert "1.38 ft is the median" in caption
+
+    def test_tsunami_impact_markers_require_recorded_losses(self, pipeline_artifacts, figures_dir: Path) -> None:
+        import pandas as pd
+
+        from src._figures._style import PALETTE
+
+        events = pd.read_csv(_PROJECT_DIR / "data" / "tsunami_events.csv").sort_values("date")
+        svg = ET.parse(figures_dir / "tsunami_timeline.svg")
+        for i, event in enumerate(events.itertuples(index=False)):
+            marker = svg.find(f".//{{*}}g[@id='tsunami-event-{i}']//{{*}}use")
+            assert marker is not None
+            losses = pd.to_numeric([event.deaths, event.damage_2024usd], errors="coerce")
+            red = f"fill: {PALETTE['red'].lower()}" in marker.attrib["style"]
+            assert red == any(value > 0 for value in losses), event.tsunami
+            if event.tsunami == "1700_Cascadia":
+                assert f"fill: {PALETTE['blue'].lower()}" in marker.attrib["style"]
+        assert "Local damage and deaths unknown" in " ".join(svg.getroot().itertext())
+
+    def test_health_arrowheads_clear_service_boxes(self, pipeline_artifacts, figures_dir: Path) -> None:
+        import csv
+
+        def points(path: ET.Element) -> list[tuple[float, float]]:
+            values = [float(n) for n in re.findall(r"-?\d+(?:\.\d+)?", path.attrib["d"])]
+            return list(zip(values[::2], values[1::2], strict=True))
+
+        svg = ET.parse(figures_dir / "rural_health_access_network.svg")
+        boxes = []
+        for group in svg.findall(".//{*}g"):
+            if group.get("id", "").startswith("service-node-"):
+                xs, ys = zip(*points(group.find("{*}path")))
+                boxes.append((min(xs), max(xs), min(ys), max(ys)))
+        assert boxes
+        with (_PROJECT_DIR / "data" / "healthcare_access_edges.csv").open(encoding="utf-8") as stream:
+            for i, edge in enumerate(csv.DictReader(stream)):
+                paths = svg.findall(f".//{{*}}g[@id='service-edge-{i}']/{{*}}path")
+                assert len(paths) == 2, edge["edge_id"]
+                head = points(paths[1])
+                assert len(head) >= 3
+                for x, y in head:
+                    assert all(x < x0 or x > x1 or y < y0 or y > y1 for x0, x1, y0, y1 in boxes), edge["edge_id"]
 
     def test_history_legend_covers_displayed_categories(self, pipeline_artifacts, figures_dir: Path) -> None:
         svg = ET.parse(figures_dir / "historical_timeline.svg")
