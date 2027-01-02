@@ -186,7 +186,7 @@ def run_figures_only(
     cfg_path = _resolve_config_path(project_dir, config_path)
     try:
         cfg = _load_config(cfg_path)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, ValueError) as exc:
         print(f"❌  {exc}")
         return 1
     manuscript_dir = _resolve_project_path(project_dir, cfg.manuscript_dir)
@@ -246,7 +246,7 @@ def run_pipeline(
     cfg_path = _resolve_config_path(project_dir, config_path)
     try:
         cfg = _load_config(cfg_path)
-    except FileNotFoundError as exc:
+    except (FileNotFoundError, ValueError) as exc:
         print(f"❌  {exc}")
         return 1
     if output_dir.is_symlink():
