@@ -83,10 +83,20 @@ class TestProjectConfigLoader:
         assert parsed.bibliography.fail_on_unused is True
         assert parsed.report.include_outline is False
 
-    def test_load_project_config_requires_mapping(self, tmp_path: Path) -> None:
-        bad = tmp_path / "list.yaml"
-        bad.write_text("- not: mapping\n", encoding="utf-8")
+    @pytest.mark.parametrize("document", ["- not: mapping", "[]", "false", "0", '""'])
+    def test_load_project_config_requires_mapping(self, tmp_path: Path, document: str) -> None:
+        bad = tmp_path / "invalid.yaml"
+        bad.write_text(document, encoding="utf-8")
         from src.config import load_project_config
 
         with pytest.raises(ValueError, match="mapping"):
             load_project_config(bad)
+
+
+    @pytest.mark.parametrize("document", ["", "null", "{}"])
+    def test_load_project_config_preserves_default_documents(self, tmp_path: Path, document: str) -> None:
+        from src.config import ProjectConfig, load_project_config
+
+        path = tmp_path / "default.yaml"
+        path.write_text(document, encoding="utf-8")
+        assert load_project_config(path) == ProjectConfig(title="Crescent City History")

@@ -60,6 +60,20 @@ class TestPipelineUnit:
         assert rc == 1
         assert str(missing) in capsys.readouterr().out
 
+    @pytest.mark.parametrize("entry_point", ["run_pipeline", "run_figures_only"])
+    def test_invalid_config_stops_before_writing_outputs(self, tmp_path: Path, capsys, entry_point: str) -> None:
+        from src import pipeline as pl
+
+        path = tmp_path / "invalid.yaml"
+        path.write_text("[]", encoding="utf-8")
+
+        run = getattr(pl, entry_point)
+        assert run(config_path=path, project_root=tmp_path) == 1
+        message = capsys.readouterr().out
+        assert str(path) in message
+        assert "YAML mapping" in message
+        assert not (tmp_path / "output").exists()
+
     def test_missing_config_file_raises_from_helper(self, tmp_path: Path) -> None:
         from src import pipeline as pl
 

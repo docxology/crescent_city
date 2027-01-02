@@ -99,7 +99,9 @@ class ProjectConfig:
 def load_project_config(path: Path | str) -> ProjectConfig:
     """Load a :class:`ProjectConfig` from *path* (YAML)."""
     text = Path(path).read_text(encoding="utf-8")
-    data = yaml.safe_load(text) or {}
+    data = yaml.safe_load(text)
+    if data is None:
+        data = {}
     if not isinstance(data, dict):
         raise ValueError(f"Config {path} must be a YAML mapping at the top level")
     return ProjectConfig.from_dict(data)
